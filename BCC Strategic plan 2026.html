@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berber Cement Company - Strategic Plan 2026 Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d1b2a; /* Dark petroleum blue */
+            color: #ffffff; /* White text */
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            counter-reset: section;
+            position: relative;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body[dir="rtl"] {
+            text-align: right;
+        }
+
+        /* Petroleum Color Palette */
+        :root {
+            --petroleum-dark: #0d1b2a;
+            --petroleum-blue: #1b263b;
+            --petroleum-medium: #415a77;
+            --petroleum-light: #778da9;
+            --petroleum-accent: #ff9e00; /* Gold accent */
+            --petroleum-green: #00a896; /* Petroleum green */
+            --petroleum-teal: #02c39a; /* Teal accent */
+        }
+
+        /* Full page background image with 30% transparency */
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            background-image: url("C:/Users/amar.sirajeldin/Desktop/BCC%20Strategic%20plan%202026/localPictures/Background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.7; /* 70% transparency */
+        }
+
+        /* Overlay to darken background for better text readability */
+        .page-background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: rgba(13, 27, 42, 0.5); /* Dark overlay */
+        }
+
+        /* Title Header with Background Image */
+        .title-header {
+            background-image: url("C:/Users/amar.sirajeldin/Desktop/BCC%20Strategic%20plan%202026/localPictures/BCC.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid var(--petroleum-accent);
+            margin-bottom: 30px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 27, 42, 0.7); /* Dark overlay for text readability */
+            z-index: 1;
+        }
+
+        .title-content {
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .company-name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        body[dir="rtl"] .company-name {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Arial', sans-serif;
+        }
+
+        .company-subtitle {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--petroleum-accent);
+        }
+
+        .year-badge {
+            background-color: rgba(255, 158, 0, 0.9);
+            color: var(--petroleum-dark);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Control buttons container */
+        .control-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        body[dir="rtl"] .control-buttons {
+            right: auto;
+            left: 20px;
+        }
+
+        /* Small report button */
+        .report-btn-small {
+            background: linear-gradient(135deg, var(--petroleum-blue), var(--petroleum-medium));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+
+        .report-btn-small:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, var(--petroleum-medium), var(--petroleum-blue));
+        }
+
+        .report-btn-small i {
+            font-size: 1.2rem;
+        }
+
+        /* Language toggle button */
+        .lang-toggle-btn {
+            background: linear-gradient(135deg, var(--petroleum-green), var(--petroleum-accent));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            font-size: 0.9rem;
+        }
+
+        .lang-toggle-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, var(--petroleum-accent), var(--petroleum-green));
+        }
+
+        /* Hidden upload button */
+        .upload-bg-btn {
+            position: fixed;
+            top: -1000px;
+            left: -1000px;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+
+        /* Upload trigger button */
+        .upload-trigger-btn {
+            background: linear-gradient(135deg, var(--petroleum-green), var(--petroleum-teal));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+
+        .upload-trigger-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, var(--petroleum-teal), var(--petroleum-green));
+        }
+
+        .upload-trigger-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Page styling */
+        .page {
+            position: relative;
+            z-index: 2;
+            background: rgba(27, 38, 59, 0.85);
+            backdrop-filter: blur(10px);
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            min-height: 100vh;
+            page-break-inside: avoid;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--petroleum-dark), var(--petroleum-blue), var(--petroleum-accent));
+            z-index: 1;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(27, 38, 59, 0.95) 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(13, 27, 42, 0.7), rgba(27, 38, 59, 0.7));
+            backdrop-filter: blur(5px);
+            z-index: 0;
+        }
+
+        .cover-page > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .logo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--petroleum-accent);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .logo-placeholder i {
+            font-size: 80px;
+            color: var(--petroleum-accent);
+        }
+
+        .vision-mission-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body[dir="rtl"] .vision-mission-section {
+            text-align: right;
+        }
+
+        .vision-mission-section h2 {
+            color: var(--petroleum-accent);
+            border-bottom: 2px solid var(--petroleum-accent);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .vision-mission-item {
+            margin-bottom: 30px;
+        }
+
+        .vision-mission-item h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body[dir="rtl"] .vision-mission-item h3 {
+            flex-direction: row-reverse;
+        }
+
+        .vision-mission-item ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        body[dir="rtl"] .vision-mission-item ul {
+            padding-left: 0;
+            padding-right: 20px;
+        }
+
+        .vision-mission-item li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body[dir="rtl"] .vision-mission-item li {
+            padding-left: 0;
+            padding-right: 25px;
+        }
+
+        .vision-mission-item li:before {
+            content: "•";
+            color: var(--petroleum-accent);
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+        }
+
+        body[dir="rtl"] .vision-mission-item li:before {
+            left: auto;
+            right: 0;
+        }
+
+        /* Executive Summary Page */
+        .executive-summary {
+            padding: 60px 40px;
+        }
+
+        .executive-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .executive-header h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--petroleum-accent), var(--petroleum-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .summary-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .summary-content p {
+            margin-bottom: 20px;
+        }
+
+        .department-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .overview-card {
+            background: rgba(65, 90, 119, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--petroleum-teal);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white;
+        }
+
+        body[dir="rtl"] .overview-card {
+            border-left: none;
+            border-right: 4px solid var(--petroleum-teal);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(65, 90, 119, 0.4);
+        }
+
+        .overview-card h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body[dir="rtl"] .overview-card h4 {
+            flex-direction: row-reverse;
+        }
+
+        /* Sales Strategy Section */
+        .sales-strategy-section {
+            padding: 60px 40px;
+        }
+
+        .sales-summary {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body[dir="rtl"] .sales-summary {
+            text-align: right;
+        }
+
+        .sales-summary h2 {
+            color: var(--petroleum-accent);
+            border-bottom: 2px solid var(--petroleum-accent);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .sales-target {
+            background: rgba(2, 195, 154, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--petroleum-teal);
+        }
+
+        body[dir="rtl"] .sales-target {
+            border-left: none;
+            border-right: 4px solid var(--petroleum-teal);
+        }
+
+        .sales-target h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .sales-target .target-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--petroleum-teal);
+        }
+
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .state-card {
+            background: rgba(13, 27, 42, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(13, 27, 42, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sales-table th {
+            background: var(--petroleum-blue);
+            color: var(--petroleum-accent);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .sales-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sales-table tr:hover {
+            background: rgba(65, 90, 119, 0.3);
+        }
+
+        /* Charts Section */
+        .charts-section {
+            padding: 40px;
+            background: rgba(27, 38, 59, 0.8);
+        }
+
+        .chart-container {
+            background: rgba(13, 27, 42, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        body[dir="rtl"] .chart-header {
+            flex-direction: row-reverse;
+        }
+
+        .chart-header h3 {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        /* KPI Section */
+        .kpi-section {
+            padding: 40px;
+            background: rgba(27, 38, 59, 0.8);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .kpi-card {
+            background: rgba(13, 27, 42, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-top: 4px solid var(--petroleum-teal);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            color: white;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        body[dir="rtl"] .kpi-header {
+            flex-direction: row-reverse;
+        }
+
+        .kpi-icon {
+            font-size: 2rem;
+            color: var(--petroleum-teal);
+        }
+
+        .kpi-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .kpi-metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body[dir="rtl"] .kpi-metrics {
+            flex-direction: row-reverse;
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--petroleum-accent);
+        }
+
+        .kpi-target {
+            color: var(--petroleum-teal);
+            font-weight: 600;
+        }
+
+        .kpi-progress {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .kpi-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--petroleum-teal), var(--petroleum-green));
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Department Sections */
+        .department-section {
+            background: rgba(27, 38, 59, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            color: white;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(27, 38, 59, 0.95) 100%);
+            padding: 40px 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(13, 27, 42, 0.8), rgba(27, 38, 59, 0.8));
+            z-index: 0;
+        }
+
+        .section-header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        body[dir="rtl"] .section-header h2 {
+            flex-direction: row-reverse;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-content {
+            padding: 40px 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body[dir="rtl"] .section-content {
+            text-align: right;
+        }
+
+        h3 {
+            color: white;
+            border-bottom: 3px solid var(--petroleum-accent);
+            padding-bottom: 15px;
+            margin: 40px 0 25px 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(90deg, var(--petroleum-accent), var(--petroleum-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body[dir="rtl"] h3 {
+            flex-direction: row-reverse;
+        }
+
+        .key-objectives {
+            background: rgba(65, 90, 119, 0.3);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 6px solid var(--petroleum-teal);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        body[dir="rtl"] .key-objectives {
+            border-left: none;
+            border-right: 6px solid var(--petroleum-teal);
+            text-align: right;
+        }
+
+        .key-objectives h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .key-objectives ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        body[dir="rtl"] .key-objectives ul {
+            margin-left: 0;
+            margin-right: 20px;
+        }
+
+        .key-objectives li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            padding-left: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        body[dir="rtl"] .key-objectives li {
+            padding-left: 0;
+            padding-right: 10px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .content-card {
+            background: rgba(13, 27, 42, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            border-top: 5px solid var(--petroleum-accent);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: 100%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            background: rgba(13, 27, 42, 0.95);
+        }
+
+        .content-card h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        body[dir="rtl"] .content-card h4 {
+            flex-direction: row-reverse;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            color: var(--petroleum-teal);
+            background: rgba(2, 195, 154, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 20px;
+            border-top: 3px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            background: rgba(27, 38, 59, 0.9);
+            border-radius: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* PDF Generator Section at the end */
+        .pdf-generator-container {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(13, 27, 42, 0.1) 0%, rgba(27, 38, 59, 0.1) 100%);
+            border-radius: 20px;
+            border: 3px dashed rgba(27, 38, 59, 0.3);
+            position: relative;
+            backdrop-filter: blur(5px);
+            color: white;
+        }
+
+        .pdf-generator-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 158, 0, 0.2);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .pdf-generator-container h3 {
+            color: white;
+            margin-bottom: 25px;
+            border-bottom: none;
+            font-size: 2rem;
+        }
+
+        .pdf-generator-container p {
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        body[dir="rtl"] .pdf-generator-container p {
+            text-align: center;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, var(--petroleum-teal), var(--petroleum-green));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            min-width: 300px;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(2, 195, 154, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .print-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .print-btn:hover::before {
+            left: 100%;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(2, 195, 154, 0.4);
+            background: linear-gradient(135deg, var(--petroleum-green), var(--petroleum-teal));
+        }
+
+        .print-btn i {
+            font-size: 1.4rem;
+        }
+
+        /* Animation for page transitions */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Background transition animation */
+        @keyframes bgFade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        .page-background {
+            animation: bgFade 1.5s ease-out;
+        }
+
+        /* Print Styles - FIXED FOR PDF GENERATION */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                direction: ltr !important;
+            }
+            
+            .page-background,
+            .page-background-overlay {
+                display: none !important;
+            }
+            
+            .title-header {
+                background-image: none !important;
+                background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .title-header::before {
+                display: none !important;
+            }
+            
+            .control-buttons,
+            .pdf-generator-container {
+                display: none !important;
+            }
+            
+            .page {
+                background: white !important;
+                color: black !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                min-height: auto !important;
+                page-break-after: always;
+            }
+            
+            .page:last-child {
+                page-break-after: auto;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            .content-card, 
+            .kpi-card, 
+            .chart-container,
+            .vision-mission-section,
+            .sales-summary,
+            .sales-target,
+            .state-card {
+                background: white !important;
+                color: black !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+            
+            h2, h3, h4 {
+                color: #000 !important;
+                -webkit-text-fill-color: #000 !important;
+            }
+            
+            .company-name,
+            .company-subtitle {
+                color: white !important;
+            }
+            
+            @page {
+                margin: 0.5in;
+                size: A4 portrait;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page {
+                margin: 15px auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 2.2rem;
+            }
+            
+            .company-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .title-header {
+                min-height: 200px;
+                padding: 30px 20px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .content-grid, .kpi-grid, .chart-grid, .department-overview {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .print-btn {
+                width: 100%;
+                min-width: auto;
+                padding: 15px 25px;
+            }
+            
+            .page {
+                padding: 20px;
+                margin: 10px auto;
+            }
+
+            .pdf-generator-container {
+                padding: 25px 15px;
+                margin: 30px 0;
+            }
+            
+            .pdf-generator-container h3 {
+                font-size: 1.6rem;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+                margin: 30px 0 20px 0;
+            }
+            
+            .vision-mission-section,
+            .section-content,
+            .executive-summary {
+                padding: 30px 20px;
+            }
+            
+            .logo-placeholder {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo-placeholder i {
+                font-size: 60px;
+            }
+            
+            .year-badge {
+                font-size: 1.5rem;
+                padding: 12px 30px;
+            }
+            
+            .control-buttons {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            body[dir="rtl"] .control-buttons {
+                right: auto;
+                left: 10px;
+            }
+            
+            .report-btn-small,
+            .upload-trigger-btn,
+            .lang-toggle-btn {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .sales-table {
+                font-size: 0.9rem;
+            }
+            
+            .sales-table th,
+            .sales-table td {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .company-name {
+                font-size: 1.8rem;
+            }
+            
+            .company-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-header {
+                padding: 30px 20px;
+            }
+            
+            .section-content {
+                padding: 25px 15px;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+            
+            .chart-container {
+                padding: 20px;
+            }
+            
+            .kpi-card {
+                padding: 20px;
+            }
+            
+            .title-header {
+                min-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body dir="ltr">
+    <!-- Full Page Background Image -->
+    <div class="page-background" id="pageBackground"></div>
+    <div class="page-background-overlay"></div>
+
+    <!-- Control Buttons Container -->
+    <div class="control-buttons">
+        <!-- Small report button -->
+        <button class="report-btn-small" id="smallReportBtn" title="Generate Complete Report">
+            <i class="fas fa-file-pdf"></i>
+        </button>
+        
+        <!-- Language toggle button -->
+        <button class="lang-toggle-btn" id="langToggleBtn" title="Switch Language">
+            <span id="langText">عربي</span>
+        </button>
+        
+        <!-- Upload trigger button -->
+        <button class="upload-trigger-btn" id="uploadTriggerBtn" title="Upload Background Images">
+            <i class="fas fa-image"></i>
+        </button>
+    </div>
+    
+    <!-- Hidden file input for background upload -->
+    <input type="file" id="bgUploadInput" class="upload-bg-btn" accept="image/*" multiple>
+    
+    <!-- Title Header with Background Image -->
+    <div class="title-header">
+        <div class="title-content">
+            <div class="company-name">Berber Cement Company Ltd</div>
+            <div class="company-subtitle" data-en="Building the Future, Strengthening Foundations" data-ar="بناء المستقبل، تقوية الأسس">Building the Future, Strengthening Foundations</div>
+            <div class="year-badge">2026</div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent">
+        <!-- Cover Page -->
+        <div class="page cover-page" id="coverPage">
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <img src="C:\Users\amar.sirajeldin\Desktop\BCC Strategic plan 2026\localPictures\logo.jpg" alt="Berber Cement Company Logo" onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-industry\'></i>';">
+                </div>
+                <h1 class="company-name" data-en="Berber Cement Company" data-ar="شركة بربر للإسمنت">Berber Cement Company</h1>
+                <div class="company-subtitle" data-en="Strategic Plan 2026" data-ar="الخطة الإستراتيجية 2026">Strategic Plan 2026</div>
+                <div class="year-badge">2026</div>
+            </div>
+            
+            <div class="vision-mission-section">
+                <h2><i class="fas fa-bullseye"></i> <span data-en="Our Vision & Mission" data-ar="رؤيتنا ورسالتنا">Our Vision & Mission</span></h2>
+                
+                <div class="vision-mission-item">
+                    <h3><i class="fas fa-eye"></i> <span data-en="Our Vision" data-ar="رؤيتنا">Our Vision</span></h3>
+                    <p data-en="To be a benchmark for cement industry in the region" data-ar="أن نكون معيارًا لصناعة الإسمنت في المنطقة">To be a benchmark for cement industry in the region</p>
+                </div>
+                
+                <div class="vision-mission-item">
+                    <h3><i class="fas fa-flag"></i> <span data-en="Our Mission" data-ar="رسالتنا">Our Mission</span></h3>
+                    <ul>
+                        <li data-en="We meet expectations of shareholders & achieve highest returns on working capital" data-ar="نلبي توقعات المساهمين ونحقق أعلى عائد على رأس المال العامل">We meet expectations of shareholders & achieve highest returns on working capital</li>
+                        <li data-en="Our people are our most important assets. We seek the attraction, development, and retention of talents." data-ar="موظفونا هم أهم أصولنا. نسعى لجذب وتطوير والاحتفاظ بالمواهب.">Our people are our most important assets. We seek the attraction, development, and retention of talents.</li>
+                        <li data-en="We are a customer's centric organization providing superior solutions for their needs." data-ar="نحن منظمة تركز على العميل وتقدم حلولاً ممتازة لاحتياجاتهم.">We are a customer's centric organization providing superior solutions for their needs.</li>
+                        <li data-en="We committed to meeting international environmental standards and protecting our surroundings by applying best practices." data-ar="نلتزم بتلبية المعايير البيئية الدولية وحماية محيطنا من خلال تطبيق أفضل الممارسات.">We committed to meeting international environmental standards and protecting our surroundings by applying best practices.</li>
+                        <li data-en="We actively contribute to the development of our neighboring communities." data-ar="نساهم بشكل فعال في تنمية المجتمعات المجاورة لنا.">We actively contribute to the development of our neighboring communities.</li>
+                    </ul>
+                </div>
+                
+                <div class="vision-mission-item">
+                    <h3><i class="fas fa-star"></i> <span data-en="Our Values" data-ar="قيمنا">Our Values</span></h3>
+                    <ul>
+                        <li data-en="Commitment" data-ar="الالتزام">Commitment</li>
+                        <li data-en="Transparency" data-ar="الشفافية">Transparency</li>
+                        <li data-en="Team Spirit" data-ar="روح الفريق">Team Spirit</li>
+                        <li data-en="Safety first" data-ar="السلامة أولاً">Safety first</li>
+                        <li data-en="Quality" data-ar="الجودة">Quality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Summary Page -->
+        <div class="page executive-summary page-break">
+            <div class="executive-header">
+                <h2><i class="fas fa-chart-line"></i> <span data-en="Executive Summary" data-ar="ملخص تنفيذي">Executive Summary</span></h2>
+                <p class="summary-intro" data-en="Strategic Plan 2026: Roadmap to Operational Excellence" data-ar="الخطة الإستراتيجية 2026: خارطة الطريق نحو التميز التشغيلي">Strategic Plan 2026: Roadmap to Operational Excellence</p>
+            </div>
+            
+            <div class="summary-content">
+                <p><strong data-en="As Sudan stands on the threshold of 2026, a new phase and a five-year reconstruction plan await implementation." data-ar="بينما تقف السودان على عتبة عام 2026، تنتظر مرحلة جديدة وخطة إعادة إعمار لمدة خمس سنوات التنفيذ.">As Sudan stands on the threshold of 2026, a new phase and a five-year reconstruction plan await implementation.</strong> <span data-en="With the end of 2025 approaching, expectations are rising that 2026 will be the starting point towards comprehensive peace and the beginning of a reconstruction phase after the effects of the April 15 war subside. Analysts confirm that the country stands before a historic opportunity to 'turn the page on war' and open a new development path based on a clear strategic plan that commits all levels of governance, away from slogans and political conflicts." data-ar="مع اقتراب نهاية عام 2025، ترتفع التوقعات بأن يكون عام 2026 نقطة البداية نحو السلام الشامل وبداية مرحلة إعادة الإعمار بعد أن تهدأ آثار حرب 15 أبريل. يؤكد المحللون أن البلاد تقف أمام فرصة تاريخية 'لقلب صفحة الحرب' وفتح مسار تنموي جديد قائم على خطة استراتيجية واضحة تلزم جميع مستويات الحكم، بعيدًا عن الشعارات والصراعات السياسية.">With the end of 2025 approaching, expectations are rising that 2026 will be the starting point towards comprehensive peace and the beginning of a reconstruction phase after the effects of the April 15 war subside. Analysts confirm that the country stands before a historic opportunity to 'turn the page on war' and open a new development path based on a clear strategic plan that commits all levels of governance, away from slogans and political conflicts.</span></p>
+                
+                <p data-en="According to the visions of experts and officials, an initiative has been proposed to develop a five-year plan (2026-2030) that serves as a 'national contract' defining state priorities, from major infrastructure to agriculture, transportation, aviation, and city planning projects. The plan includes proposals to establish a number of massive agricultural development and infrastructure projects such as the Gezira Project, development of the aviation sector for the national carrier, and investment." data-ar="وفقًا لرؤى الخبراء والمسؤولين، تم اقتراح مبادرة لوضع خطة خمسية (2026-2030) تكون بمثابة 'عقد وطني' يحدد أولويات الدولة، من البنية التحتية الكبرى إلى الزراعة والنقل والطيران ومشروعات تخطيط المدن. تتضمن الخطة مقترحات لإنشاء عدد من مشاريع التنمية الزراعية والبنية التحتية الضخمة مثل مشروع الجزيرة، وتطوير قطاع الطيران للناقل الوطني، والاستثمار.">According to the visions of experts and officials, an initiative has been proposed to develop a five-year plan (2026-2030) that serves as a 'national contract' defining state priorities, from major infrastructure to agriculture, transportation, aviation, and city planning projects. The plan includes proposals to establish a number of massive agricultural development and infrastructure projects such as the Gezira Project, development of the aviation sector for the national carrier, and investment.</p>
+                
+                <p><strong data-en="This comprehensive strategic plan outlines Berber Cement Company's roadmap for operational excellence, efficiency improvement, and sustainable growth in 2026." data-ar="تُحدد هذه الخطة الاستراتيجية الشاملة خارطة طريق شركة بربر للإسمنت نحو التميز التشغيلي، وتحسين الكفاءة، والنمو المستدام في عام 2026.">This comprehensive strategic plan outlines Berber Cement Company's roadmap for operational excellence, efficiency improvement, and sustainable growth in 2026.</strong> <span data-en="The plan encompasses all operational departments with specific objectives, key performance indicators, and implementation strategies." data-ar="تغطي الخطة جميع الأقسام التشغيلية بأهداف محددة ومؤشرات أداء رئيسية واستراتيجيات تنفيذية.">The plan encompasses all operational departments with specific objectives, key performance indicators, and implementation strategies.</span></p>
+                
+                <p data-en="The 2026 strategy focuses on transforming BCC into a benchmark for the cement industry through digital transformation, workforce development, safety enhancement, and sustainable practices. Our approach integrates cutting-edge technology with proven industry best practices to deliver superior value to stakeholders." data-ar="تركز استراتيجية 2026 على تحويل شركة بربر للإسمنت إلى معيار لصناعة الإسمنت من خلال التحول الرقمي، وتطوير القوى العاملة، وتعزيز السلامة، والممارسات المستدامة. يجمع نهجنا بين التكنولوجيا المتطورة وأفضل الممارسات الصنائية المجربة لتقديم قيمة متميزة لأصحاب المصلحة.">The 2026 strategy focuses on transforming BCC into a benchmark for the cement industry through digital transformation, workforce development, safety enhancement, and sustainable practices. Our approach integrates cutting-edge technology with proven industry best practices to deliver superior value to stakeholders.</p>
+                
+                <div class="department-overview">
+                    <div class="overview-card">
+                        <h4><i class="fas fa-industry"></i> <span data-en="Production Department" data-ar="قسم الإنتاج">Production Department</span></h4>
+                        <p data-en="Increase kiln production to 95% design capacity, reduce downtime, implement Expert Optimizer system, improve product quality, and reduce operational costs." data-ar="زيادة إنتاج الفرن إلى 95% من قدرة التصميم، تقليل وقت التوقف، تنفيذ نظام Expert Optimizer، تحسين جودة المنتج، وتقليل التكاليف التشغيلية.">Increase kiln production to 95% design capacity, reduce downtime, implement Expert Optimizer system, improve product quality, and reduce operational costs.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-tools"></i> <span data-en="Maintenance Department" data-ar="قسم الصيانة">Maintenance Department</span></h4>
+                        <p data-en="Implement predictive maintenance strategies, reduce downtime by 30%, digitalize processes using CMMS, enhance team skills through training." data-ar="تنفيذ استراتيجيات الصيانة التنبؤية، تقليل وقت التوقف بنسبة 30٪، رقمنة العمليات باستخدام نظام إدارة الصيانة الحاسوبية، تعزيز مهارات الفريق من خلال التدريب.">Implement predictive maintenance strategies, reduce downtime by 30%, digitalize processes using CMMS, enhance team skills through training.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-shopping-cart"></i> <span data-en="Procurement Department" data-ar="قسم المشتريات">Procurement Department</span></h4>
+                        <p data-en="Reduce procurement costs by 8-10%, improve supplier reliability to 95%, implement digital procurement tools, ensure 100% spare parts availability." data-ar="تقليل تكاليف المشتريات بنسبة 8-10٪، تحسين موثوقية الموردين إلى 95٪، تنفيذ أدوات المشتريات الرقمية، ضمان توفر قطع الغيار بنسبة 100٪.">Reduce procurement costs by 8-10%, improve supplier reliability to 95%, implement digital procurement tools, ensure 100% spare parts availability.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-shield-alt"></i> <span data-en="HSE Department" data-ar="قسم الصحة والسلامة والبيئة">HSE Department</span></h4>
+                        <p data-en="Achieve 'Zero Harm' goal, update risk assessments, conduct 100% employee training, rehabilitate fire systems, implement ISO 45001 standards." data-ar="تحقيق هدف 'الضرر صفر'، تحديث تقييمات المخاطر، تدريب 100٪ من الموظفين، إعادة تأهيل أنظمة الحريق، تنفيذ معايير ISO 45001.">Achieve 'Zero Harm' goal, update risk assessments, conduct 100% employee training, rehabilitate fire systems, implement ISO 45001 standards.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-users"></i> <span data-en="HR Department" data-ar="قسم الموارد البشرية">HR Department</span></h4>
+                        <p data-en="Reduce overtime costs from 20% to 10%, complete HRIS implementation, develop technical skills, support innovation team with specialized training." data-ar="تقليل تكاليف العمل الإضافي من 20٪ إلى 10٪، استكمال تنفيذ نظام معلومات الموارد البشرية، تطوير المهارات التقنية، دعم فريق الابتكار بتدريب متخصص.">Reduce overtime costs from 20% to 10%, complete HRIS implementation, develop technical skills, support innovation team with specialized training.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-industry"></i> <span data-en="Industrial Services" data-ar="الخدمات الصناعية">Industrial Services</span></h4>
+                        <p data-en="Minimize unplanned downtime to less than 2%, increase equipment lifespan by 20%, ensure safety compliance, reduce energy consumption by 5%." data-ar="تقليل وقت التوقف غير المخطط له إلى أقل من 2٪، زيادة عمر المعدات بنسبة 20٪، ضمان الامتثال للسلامة، تقليل استهلاك الطاقة بنسبة 5٪.">Minimize unplanned downtime to less than 2%, increase equipment lifespan by 20%, ensure safety compliance, reduce energy consumption by 5%.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h4><i class="fas fa-truck-monster"></i> <span data-en="Heavy Equipment" data-ar="المعدات الثقيلة">Heavy Equipment</span></h4>
+                        <p data-en="Ensure 95% fleet availability, reduce breakdown time by 25%, optimize spare parts inventory, implement digital tracking system." data-ar="ضمان توافر الأسطول بنسبة 95٪، تقليل وقت التعطل بنسبة 25٪، تحسين مخزون قطع الغيار، تنفيذ نظام التتبع الرقمي.">Ensure 95% fleet availability, reduce breakdown time by 25%, optimize spare parts inventory, implement digital tracking system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTION STRATEGY SECTION -->
+        <div class="page sales-strategy-section page-break">
+            <div class="sales-summary">
+                <h2><i class="fas fa-industry"></i> <span data-en="Strategic Production Plan for 2026" data-ar="الخطة الإنتاجية الإستراتيجية لعام 2026">Strategic Production Plan for 2026</span></h2>
+                
+                <div class="sales-target">
+                    <h3 data-en="Main Goal" data-ar="الهدف الرئيسي">Main Goal</h3>
+                    <div class="target-value" data-en="Operational Excellence" data-ar="التميز التشغيلي">Operational Excellence</div>
+                    <p data-en="Produce as per 2026 budget plan with high operational efficiency, global-standard product quality, environmental sustainability, reduced energy waste, and enhanced workforce performance." data-ar="الإنتاج وفقًا لخطة ميزانية 2026 بكفاءة تشغيلية عالية، وجودة منتج بمعايير عالمية، واستدامة بيئية، وتقليل هدر الطاقة، وتعزيز أداء القوى العاملة.">Produce as per 2026 budget plan with high operational efficiency, global-standard product quality, environmental sustainability, reduced energy waste, and enhanced workforce performance.</p>
+                </div>
+                
+                <h3><i class="fas fa-eye"></i> <span data-en="Vision" data-ar="الرؤية">Vision</span></h3>
+                <p data-en="Achieving the production of high-quality cement at an operational cost that enables competitiveness in both the local and global markets, while meeting the actual needs of the market in terms of quantity and quality by 2026. To become Berber Cement one of the most efficient cement plants in Sudan and Africa in terms of product quality, operational efficiency, safety, and environmental sustainability." data-ar="تحقيق إنتاج الأسمنت عالي الجودة بتكلفة تشغيلية تمكن من المنافسة في الأسواق المحلية والعالمية، مع تلبية الاحتياجات الفعلية للسوق من حيث الكمية والجودة بحلول عام 2026. أن تصبح شركة بربر للإسمنت واحدة من أكثر مصانع الأسمنت كفاءة في السودان وإفريقيا من حيث جودة المنتج، والكفاءة التشغيلية، والسلامة، والاستدامة البيئية.">Achieving the production of high-quality cement at an operational cost that enables competitiveness in both the local and global markets, while meeting the actual needs of the market in terms of quantity and quality by 2026. To become Berber Cement one of the most efficient cement plants in Sudan and Africa in terms of product quality, operational efficiency, safety, and environmental sustainability.</p>
+                
+                <h3><i class="fas fa-flag"></i> <span data-en="Mission" data-ar="الرسالة">Mission</span></h3>
+                <p data-en="Providing a reliably high-quality product through efficient and innovative processes, with a focus on customer satisfaction, the development of human resources, improving the operational efficiency of equipment, and maintaining it." data-ar="تقديم منتج عالي الجودة بشكل موثوق من خلال عمليات فعالة ومبتكرة، مع التركيز على رضا العملاء، وتطوير الموارد البشرية، وتحسين الكفاءة التشغيلية للمعدات، وصيانتها.">Providing a reliably high-quality product through efficient and innovative processes, with a focus on customer satisfaction, the development of human resources, improving the operational efficiency of equipment, and maintaining it.</p>
+                
+                <h3><i class="fas fa-chart-bar"></i> <span data-en="Current Situation Analysis (SWOT)" data-ar="تحليل الوضع الحالي (سوات)">Current Situation Analysis (SWOT)</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-check-circle card-icon"></i> <span data-en="Strengths" data-ar="نقاط القوة">Strengths</span></h4>
+                        <ul>
+                            <li data-en="Stable production lines and experienced personnel" data-ar="خطوط إنتاج مستقرة وطاقم عمل ذو خبرة">Stable production lines and experienced personnel</li>
+                            <li data-en="Market-recognized product quality" data-ar="جودة منتج معترف بها في السوق">Market-recognized product quality</li>
+                            <li data-en="Strong relationships with service departments (maintenance and others) as team work" data-ar="علاقات قوية مع أقسام الخدمة (الصيانة وغيرها) كعمل جماعي">Strong relationships with service departments (maintenance and others) as team work</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-exclamation-triangle card-icon"></i> <span data-en="Weaknesses" data-ar="نقاط الضعف">Weaknesses</span></h4>
+                        <ul>
+                            <li data-en="Lack of availability of production inputs (especially fuel) in the local market" data-ar="عدم توفر مدخلات الإنتاج (خاصة الوقود) في السوق المحلي">Lack of availability of production inputs (especially fuel) in the local market</li>
+                            <li data-en="Unavailability of spare parts in the local market" data-ar="عدم توفر قطع الغيار في السوق المحلي">Unavailability of spare parts in the local market</li>
+                            <li data-en="High federal taxes on production inputs" data-ar="ارتفاع الضرائب الفيدرالية على مدخلات الإنتاج">High federal taxes on production inputs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-bullseye card-icon"></i> <span data-en="Opportunities" data-ar="الفرص">Opportunities</span></h4>
+                        <ul>
+                            <li data-en="Market expansion or entry into new markets" data-ar="توسيع السوق أو الدخول إلى أسواق جديدة">Market expansion or entry into new markets</li>
+                            <li data-en="Technological advancement and the use of smart systems" data-ar="التقدم التكنولوجي واستخدام الأنظمة الذكية">Technological advancement and the use of smart systems</li>
+                            <li data-en="Possibility of reducing costs through improving the supply chain, optimizing operations, and minimizing waste" data-ar="إمكانية تقليل التكاليف من خلال تحسين سلسلة التوريد، وتحسين العمليات، وتقليل الهدر">Possibility of reducing costs through improving the supply chain, optimizing operations, and minimizing waste</li>
+                            <li data-en="Training opportunities" data-ar="فرص التدريب">Training opportunities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-shield-alt card-icon"></i> <span data-en="Threats" data-ar="المخاطر">Threats</span></h4>
+                        <ul>
+                            <li data-en="Global price fluctuations of raw materials" data-ar="تقلبات الأسعار العالمية للمواد الخام">Global price fluctuations of raw materials</li>
+                            <li data-en="Strong competition with lower prices" data-ar="منافسة شديدة بأسعار أقل">Strong competition with lower prices</li>
+                            <li data-en="Risks of logistical or technical disruptions" data-ar="مخاطر الاضطرابات اللوجستية أو الفنية">Risks of logistical or technical disruptions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Strategic Production Goals for 2026" data-ar="الأهداف الإنتاجية الإستراتيجية لعام 2026">Strategic Production Goals for 2026</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-chart-line card-icon"></i> <span data-en="Goal 1: Increase Production Capacity" data-ar="الهدف 1: زيادة القدرة الإنتاجية">Goal 1: Increase Production Capacity</span></h4>
+                        <ul>
+                            <li data-en="Achieve production 2026 budget" data-ar="تحقيق ميزانية الإنتاج 2026">Achieve production 2026 budget</li>
+                            <li data-en="Increase kiln production to 95% of the design capacity" data-ar="زيادة إنتاج الفرن إلى 95% من قدرة التصميم">Increase kiln production to 95% of the design capacity</li>
+                            <li data-en="Reduce downtime by optimizing operating procedures" data-ar="تقليل وقت التوقف عن طريق تحسين إجراءات التشغيل">Reduce downtime by optimizing operating procedures</li>
+                            <li data-en="Work on reducing production costs" data-ar="العمل على تقليل تكاليف الإنتاج">Work on reducing production costs</li>
+                            <li data-en="Reduce process losses" data-ar="تقليل خسائر العملية">Reduce process losses</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-star card-icon"></i> <span data-en="Goal 2: Improve Quality and Reduce Waste" data-ar="الهدف 2: تحسين الجودة وتقليل الهدر">Goal 2: Improve Quality and Reduce Waste</span></h4>
+                        <ul>
+                            <li data-en="Reduce defect rate" data-ar="تقليل معدل العيوب">Reduce defect rate</li>
+                            <li data-en="Reduce raw material waste" data-ar="تقليل هدر المواد الخام">Reduce raw material waste</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-robot card-icon"></i> <span data-en="Goal 3: Process Development and Automation" data-ar="الهدف 3: تطوير العمليات والأتمتة">Goal 3: Process Development and Automation</span></h4>
+                        <ul>
+                            <li data-en="Implement an MRP and ERP system for production and real-time monitoring" data-ar="تنفيذ نظام MRP و ERP للإنتاج والمراقبة في الوقت الحقيقي">Implement an MRP and ERP system for production and real-time monitoring</li>
+                            <li data-en="Introduce new equipment or production lines" data-ar="إدخال معدات أو خطوط إنتاج جديدة">Introduce new equipment or production lines</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-dollar-sign card-icon"></i> <span data-en="Goal 4: Reduce Operational Costs" data-ar="الهدف 4: تقليل التكاليف التشغيلية">Goal 4: Reduce Operational Costs</span></h4>
+                        <ul>
+                            <li data-en="Reduce overall operating costs" data-ar="تقليل التكاليف التشغيلية الإجمالية">Reduce overall operating costs</li>
+                            <li data-en="Improve inventory management through MRP" data-ar="تحسين إدارة المخزون من خلال MRP">Improve inventory management through MRP</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-users card-icon"></i> <span data-en="Goal 5: Human Resources Development" data-ar="الهدف 5: تطوير الموارد البشرية">Goal 5: Human Resources Development</span></h4>
+                        <ul>
+                            <li data-en="Train workers on operation, maintenance, and automation systems" data-ar="تدريب العمال على التشغيل والصيانة وأنظمة الأتمتة">Train workers on operation, maintenance, and automation systems</li>
+                            <li data-en="Build self-directed teams" data-ar="بناء فرق ذاتية التوجيه">Build self-directed teams</li>
+                            <li data-en="Provide training on various cement manufacturing processes (internal and external)" data-ar="توفير التدريب على عمليات تصنيع الأسمنت المختلفة (داخلية وخارجية)">Provide training on various cement manufacturing processes (internal and external)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-award card-icon"></i> <span data-en="Goal 6: Quality Objectives" data-ar="الهدف 6: أهداف الجودة">Goal 6: Quality Objectives</span></h4>
+                        <ul>
+                            <li data-en="Fully comply with ASTM / EN international cement standards" data-ar="الامتثال الكامل لمعايير الأسمنت الدولية ASTM / EN">Fully comply with ASTM / EN international cement standards</li>
+                            <li data-en="Reduce rejection rate to ≤ 1%" data-ar="تقليل معدل الرفض إلى ≤ 1%">Reduce rejection rate to ≤ 1%</li>
+                            <li data-en="Maintain or implement ISO 9001 quality management system" data-ar="الحفاظ على أو تنفيذ نظام إدارة الجودة ISO 9001">Maintain or implement ISO 9001 quality management system</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-leaf card-icon"></i> <span data-en="Goal 7: Safety & Environmental Objectives" data-ar="الهدف 7: أهداف السلامة والبيئة">Goal 7: Safety & Environmental Objectives</span></h4>
+                        <ul>
+                            <li data-en="Comply with ISO 14001 environmental management standards" data-ar="الامتثال لمعايير إدارة البيئة ISO 14001">Comply with ISO 14001 environmental management standards</li>
+                            <li data-en="Lower dust emissions to < 30 mg/Nm³" data-ar="خفض انبعاثات الغبار إلى < 30 mg/Nm³">Lower dust emissions to < 30 mg/Nm³</li>
+                            <li data-en="Control SOx/NOx emissions within global standards" data-ar="التحكم في انبعاثات SOx/NOx ضمن المعايير العالمية">Control SOx/NOx emissions within global standards</li>
+                            <li data-en="Achieve Zero Harm (no major accidents)" data-ar="تحقيق الضرر صفر (لا حوادث كبيرة)">Achieve Zero Harm (no major accidents)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-cogs"></i> <span data-en="Production and Operations Strategy" data-ar="استراتيجية الإنتاج والعمليات">Production and Operations Strategy</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-fire card-icon"></i> <span data-en="Kiln and Clinker" data-ar="الفرن والكلنكر">Kiln and Clinker</span></h4>
+                        <ul>
+                            <li data-en="Implement the Expert Optimizer system to control kiln temperature and raw material feed" data-ar="تنفيذ نظام Expert Optimizer للتحكم في درجة حرارة الفرن وتغذية المواد الخام">Implement the Expert Optimizer system to control kiln temperature and raw material feed</li>
+                            <li data-en="Improve the efficiency of the Grate Cooler to ensure better clinker quality" data-ar="تحسين كفاءة المبرد الشبكي لضمان جودة كلنكر أفضل">Improve the efficiency of the Grate Cooler to ensure better clinker quality</li>
+                            <li data-en="Improve raw mix homogenization to achieve stable operations" data-ar="تحسين تجانس الخليط الخام لتحقيق عمليات مستقرة">Improve raw mix homogenization to achieve stable operations</li>
+                            <li data-en="Install a reclaimer for coal feeding" data-ar="تركيب جهاز استرجاع لتغذية الفحم">Install a reclaimer for coal feeding</li>
+                            <li data-en="Add an additive belt for cement mill feeding" data-ar="إضافة حزام إضافي لتغذية مطحنة الأسمنت">Add an additive belt for cement mill feeding</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-cogs card-icon"></i> <span data-en="Raw Mill and Cement Mill" data-ar="مطحنة المواد الخام ومطحنة الأسمنت">Raw Mill and Cement Mill</span></h4>
+                        <ul>
+                            <li data-en="Reduce emergency stoppages through improved preventive maintenance" data-ar="تقليل التوقفات الطارئة من خلال تحسين الصيانة الوقائية">Reduce emergency stoppages through improved preventive maintenance</li>
+                            <li data-en="Increase mill output to reduce power consumption" data-ar="زيادة إنتاج المطحنة لتقليل استهلاك الطاقة">Increase mill output to reduce power consumption</li>
+                            <li data-en="Use grinding aids (for finish grinding) to enhance productivity and reduce energy consumption" data-ar="استخدام مساعدات الطحن (للطحن النهائي) لتعزيز الإنتاجية وتقليل استهلاك الطاقة">Use grinding aids (for finish grinding) to enhance productivity and reduce energy consumption</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-box card-icon"></i> <span data-en="Packing and Dispatch" data-ar="التعبئة والإرسال">Packing and Dispatch</span></h4>
+                        <ul>
+                            <li data-en="Upgrade the silo system and improve flow to prevent blockages" data-ar="ترقية نظام الصوامع وتحسين التدفق لمنع الانسدادات">Upgrade the silo system and improve flow to prevent blockages</li>
+                            <li data-en="Adjust weights to achieve an accuracy of ±0.5 kg" data-ar="ضبط الأوزان لتحقيق دقة ±0.5 كجم">Adjust weights to achieve an accuracy of ±0.5 kg</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-list-check"></i> <span data-en="Action Plan" data-ar="خطة العمل">Action Plan</span></h3>
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th data-en="Objective" data-ar="الهدف">Objective</th>
+                            <th data-en="Activity" data-ar="النشاط">Activity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-en="Increase Production Capacity" data-ar="زيادة القدرة الإنتاجية">Increase Production Capacity</td><td data-en="Improve Kiln Operation" data-ar="تحسين تشغيل الفرن">Improve Kiln Operation</td></tr>
+                        <tr><td data-en="Reduce Fuel Consumption" data-ar="تقليل استهلاك الوقود">Reduce Fuel Consumption</td><td data-en="Use alternative fuel and reduce emissions (NOx - CO - Dust) in line with international standards" data-ar="استخدام وقود بديل وتقليل الانبعاثات (NOx - CO - الغبار) وفقًا للمعايير الدولية">Use alternative fuel and reduce emissions (NOx - CO - Dust) in line with international standards</td></tr>
+                        <tr><td data-en="Safety" data-ar="السلامة">Safety</td><td data-en="Ensure safe Operation and avoid any incidents" data-ar="ضمان التشغيل الآمن وتجنب أي حوادث">Ensure safe Operation and avoid any incidents</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sales Strategy Section -->
+        <div class="page sales-strategy-section page-break">
+            <div class="sales-summary">
+                <h2><i class="fas fa-chart-bar"></i> <span data-en="2026 Sales Strategy Summary" data-ar="ملخص استراتيجية المبيعات 2026">2026 Sales Strategy Summary</span></h2>
+                
+                <div class="sales-target">
+                    <h3 data-en="Annual Sales Target" data-ar="هدف المبيعات السنوي">Annual Sales Target</h3>
+                    <div class="target-value">600,000 <span data-en="Tons" data-ar="طن">Tons</span></div>
+                    <p data-en="The plan focuses on 10 states in Sudan characterized by active construction infrastructure projects." data-ar="تركز الخطة على 10 ولايات في السودان تتميز بمشاريع البنية التحتية الإنشائية النشطة.">The plan focuses on 10 states in Sudan characterized by active construction infrastructure projects.</p>
+                </div>
+                
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Target States" data-ar="الولايات المستهدفة">Target States</span></h3>
+                <p data-en="The plan is designed to achieve the target by focusing on active markets and projects with sufficient flexibility to adapt to changing market conditions." data-ar="تم تصميم الخطة لتحقيق الهدف من خلال التركيز على الأسواق النشطة والمشاريع مع مرونة كافية للتكيف مع ظروف السوق المتغيرة.">The plan is designed to achieve the target by focusing on active markets and projects with sufficient flexibility to adapt to changing market conditions.</p>
+                
+                <h4 data-en="Group 1: (Represent 70% of sales volume): 420,000 tons" data-ar="المجموعة 1: (تمثل 70٪ من حجم المبيعات): 420,000 طن">Group 1: (Represent 70% of sales volume): 420,000 tons</h4>
+                <p data-en="States witnessing reconstruction, infrastructure projects and new industrial cities:" data-ar="الولايات التي تشهد إعادة الإعمار ومشاريع البنية التحتية والمدن الصناعية الجديدة:">States witnessing reconstruction, infrastructure projects and new industrial cities:</p>
+                <div class="states-grid">
+                    <div class="state-card" data-en="Nile River" data-ar="نهر النيل">Nile River</div>
+                    <div class="state-card" data-en="Khartoum" data-ar="الخرطوم">Khartoum</div>
+                    <div class="state-card" data-en="Gezira" data-ar="الجزيرة">Gezira</div>
+                    <div class="state-card" data-en="Gedaref" data-ar="القضارف">Gedaref</div>
+                    <div class="state-card" data-en="Northern" data-ar="الشمالية">Northern</div>
+                </div>
+                
+                <h4 data-en="Group 2: (Represent 30% of sales volume): 180,000 tons" data-ar="المجموعة 2: (تمثل 30٪ من حجم المبيعات): 180,000 طن">Group 2: (Represent 30% of sales volume): 180,000 tons</h4>
+                <p data-en="States including resettlement projects and commercial and service project revival:" data-ar="الولايات التي تشمل مشاريع إعادة التوطين وإحياء المشاريع التجارية والخدمية:">States including resettlement projects and commercial and service project revival:</p>
+                <div class="states-grid">
+                    <div class="state-card" data-en="Kassala" data-ar="كسلا">Kassala</div>
+                    <div class="state-card" data-en="Gedaref" data-ar="القضارف">Gedaref</div>
+                    <div class="state-card" data-en="White Nile" data-ar="النيل الأبيض">White Nile</div>
+                    <div class="state-card" data-en="Blue Nile" data-ar="النيل الأزرق">Blue Nile</div>
+                    <div class="state-card" data-en="Red Sea" data-ar="البحر الأحمر">Red Sea</div>
+                </div>
+                
+                <h3><i class="fas fa-calendar-alt"></i> <span data-en="Monthly Sales Plan (in tons)" data-ar="خطة المبيعات الشهرية (بالأطنان)">Monthly Sales Plan (in tons)</span></h3>
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th data-en="MONTH" data-ar="الشهر">MONTH</th>
+                            <th data-en="QTY (TONS)" data-ar="الكمية (طن)">QTY (TONS)</th>
+                            <th>70%</th>
+                            <th>30%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-en="JAN" data-ar="يناير">JAN</td><td>45,000</td><td>31,500</td><td>13,500</td></tr>
+                        <tr><td data-en="FEB" data-ar="فبراير">FEB</td><td>45,000</td><td>31,500</td><td>13,500</td></tr>
+                        <tr><td data-en="MARCH" data-ar="مارس">MARCH</td><td>50,000</td><td>35,000</td><td>15,000</td></tr>
+                        <tr><td data-en="APRIL" data-ar="أبريل">APRIL</td><td>45,000</td><td>31,500</td><td>13,500</td></tr>
+                        <tr><td data-en="MAY" data-ar="مايو">MAY</td><td>50,000</td><td>35,000</td><td>15,000</td></tr>
+                        <tr><td data-en="JUNE" data-ar="يونيو">JUNE</td><td>45,000</td><td>31,500</td><td>13,500</td></tr>
+                        <tr><td data-en="JULY" data-ar="يوليو">JULY</td><td>60,000</td><td>42,000</td><td>18,000</td></tr>
+                        <tr><td data-en="AUGUST" data-ar="أغسطس">AUGUST</td><td>45,000</td><td>31,500</td><td>13,500</td></tr>
+                        <tr><td data-en="SEP" data-ar="سبتمبر">SEP</td><td>50,000</td><td>35,000</td><td>15,000</td></tr>
+                        <tr><td data-en="OCT" data-ar="أكتوبر">OCT</td><td>50,000</td><td>35,000</td><td>15,000</td></tr>
+                        <tr><td data-en="NOV" data-ar="نوفمبر">NOV</td><td>55,000</td><td>38,500</td><td>16,500</td></tr>
+                        <tr><td data-en="DEC" data-ar="ديسمبر">DEC</td><td>60,000</td><td>42,000</td><td>18,000</td></tr>
+                        <tr style="font-weight: bold; background: rgba(2, 195, 154, 0.2);">
+                            <td data-en="TOTAL" data-ar="المجموع">TOTAL</td><td>600,000</td><td>420,000</td><td>180,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3><i class="fas fa-cogs"></i> <span data-en="Implementation Strategies" data-ar="استراتيجيات التنفيذ">Implementation Strategies</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-bullhorn card-icon"></i> <span data-en="Marketing & Sales" data-ar="التسويق والمبيعات">Marketing & Sales</span></h4>
+                        <p data-en="Create dedicated sales teams for follow-up in each state, develop partnerships with major contractors and real estate developers, participate in construction exhibitions and events in target states, and offer preferential offers for large and national projects." data-ar="إنشاء فرق مبيعات مخصصة للمتابعة في كل ولاية، وتطوير شراكات مع المقاولين الكبار والمطورين العقاريين، والمشاركة في معارض وفعاليات البناء في الولايات المستهدفة، وتقديم عروض تفضيلية للمشاريع الكبيرة والوطنية.">Create dedicated sales teams for follow-up in each state, develop partnerships with major contractors and real estate developers, participate in construction exhibitions and events in target states, and offer preferential offers for large and national projects.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-truck card-icon"></i> <span data-en="Distribution & Logistics" data-ar="التوزيع واللوجستيات">Distribution & Logistics</span></h4>
+                        <p data-en="Allocate agents to implement strategic distribution centers in each state, enhance and push agents to implement partnerships with reliable transport agents to ensure timely delivery, enhance contracting with railways to reduce transportation costs for agents, and implement a shipment tracking system to ensure transparency and reach to target areas." data-ar="تخصيص وكلاء لتنفيذ مراكز توزيع استراتيجية في كل ولاية، وتعزيز ودفع الوكلاء لتنفيذ شراكات مع وكلاء نقل موثوقين لضمان التسليم في الوقت المناسب، وتعزيز التعاقد مع السكك الحديدية لتقليل تكاليف النقل للوكلاء، وتنفيذ نظام تتبع الشحنات لضمان الشفافية والوصول إلى المناطق المستهدفة.">Allocate agents to implement strategic distribution centers in each state, enhance and push agents to implement partnerships with reliable transport agents to ensure timely delivery, enhance contracting with railways to reduce transportation costs for agents, and implement a shipment tracking system to ensure transparency and reach to target areas.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-chart-line card-icon"></i> <span data-en="Monitoring & Evaluation" data-ar="المتابعة والتقييم">Monitoring & Evaluation</span></h4>
+                        <p data-en="Monthly monitoring of sales performance versus targets, quarterly evaluation to adjust strategies according to market performance, collection of customer feedback to improve service, and continuous competition analysis to evaluate prices, market movement, and purchasing power." data-ar="متابعة أداء المبيعات مقابل الأهداف شهريًا، والتقييم ربع السنوي لضبط الاستراتيجيات حسب أداء السوق، وجمع ملاحظات العملاء لتحسين الخدمة، وتحليل المنافسة المستمر لتقييم الأسعار وحركة السوق والقوة الشرائية.">Monthly monitoring of sales performance versus targets, quarterly evaluation to adjust strategies according to market performance, collection of customer feedback to improve service, and continuous competition analysis to evaluate prices, market movement, and purchasing power.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-exclamation-triangle card-icon"></i> <span data-en="Potential Risks & Mitigation" data-ar="المخاطر المحتملة والتخفيف">Potential Risks & Mitigation</span></h4>
+                        <p data-en="Demand fluctuations: Addressed by diversifying customer base, intense competition: Continue focusing on product quality, specifications, and market reputation, logistical challenges: Have alternative plans for transport and distribution, changes in construction and import policies: Continuous follow-up of laws, regulations, and controls." data-ar="تقلبات الطلب: معالجتها من خلال تنويع قاعدة العملاء، المنافسة الشديدة: الاستمرار في التركيز على جودة المنتج والمواصفات وسمعة السوق، التحديات اللوجستية: وجود خطط بديلة للنقل والتوزيع، تغييرات في سياسات البناء والاستيراد: متابعة مستمرة للقوانين واللوائح والضوابط.">Demand fluctuations: Addressed by diversifying customer base, intense competition: Continue focusing on product quality, specifications, and market reputation, logistical challenges: Have alternative plans for transport and distribution, changes in construction and import policies: Continuous follow-up of laws, regulations, and controls.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Dashboard Page -->
+        <div class="page kpi-section page-break">
+            <h2 style="text-align: center; margin-bottom: 40px;">
+                <i class="fas fa-chart-bar"></i> <span data-en="Strategic Performance Metrics & KPIs" data-ar="مقاييس الأداء الإستراتيجية ومؤشرات الأداء الرئيسية">Strategic Performance Metrics & KPIs</span>
+            </h2>
+            
+            <div class="kpi-grid" id="kpiDashboard">
+                <!-- KPIs will be generated by JavaScript -->
+            </div>
+            
+            <div class="key-objectives" style="margin-top: 40px;">
+                <h4 data-en="Production Strategic KPIs" data-ar="مؤشرات الأداء الرئيسية الإنتاجية الإستراتيجية">Production Strategic KPIs</h4>
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th data-en="Parameters" data-ar="المعلمات">Parameters</th>
+                            <th data-en="KPI's Target" data-ar="هدف مؤشر الأداء الرئيسي">KPI's Target</th>
+                            <th data-en="Unit" data-ar="الوحدة">Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-en="Production rate index (PRI)" data-ar="مؤشر معدل الإنتاج (PRI)">Production rate index (PRI)</td><td>≥ 95</td><td>%</td></tr>
+                        <tr><td data-en="Net Available Index (NAI)" data-ar="مؤشر التوفر الصافي (NAI)">Net Available Index (NAI)</td><td>≥ 90</td><td>%</td></tr>
+                        <tr><td data-en="Specific Power Consumption" data-ar="استهلاك الطاقة النوعي">Specific Power Consumption</td><td>103</td><td>kWh/ton</td></tr>
+                        <tr><td data-en="Specific Heat Consumption" data-ar="استهلاك الحرارة النوعي">Specific Heat Consumption</td><td>730</td><td>Kcal/Kg</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="page charts-section page-break">
+            <h2 style="text-align: center; margin-bottom: 40px;">
+                <i class="fas fa-chart-line"></i> <span data-en="Performance Trends & Targets" data-ar="اتجاهات الأداء والأهداف">Performance Trends & Targets</span>
+            </h2>
+            
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 data-en="Downtime Reduction Targets" data-ar="أهداف تقليل وقت التوقف">Downtime Reduction Targets</h3>
+                        <i class="fas fa-clock" style="color: var(--petroleum-teal); font-size: 1.5rem;"></i>
+                    </div>
+                    <canvas id="downtimeChart" height="250"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 data-en="Cost Reduction Progress" data-ar="تقدم تقليل التكاليف">Cost Reduction Progress</h3>
+                        <i class="fas fa-dollar-sign" style="color: var(--petroleum-teal); font-size: 1.5rem;"></i>
+                    </div>
+                    <canvas id="costReductionChart" height="250"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 data-en="Safety Performance" data-ar="أداء السلامة">Safety Performance</h3>
+                        <i class="fas fa-shield-alt" style="color: var(--petroleum-teal); font-size: 1.5rem;"></i>
+                    </div>
+                    <canvas id="safetyChart" height="250"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 data-en="Sales Distribution by Month" data-ar="توزيع المبيعات حسب الشهر">Sales Distribution by Month</h3>
+                        <i class="fas fa-chart-pie" style="color: var(--petroleum-teal); font-size: 1.5rem;"></i>
+                    </div>
+                    <canvas id="salesChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Department Section -->
+        <section id="production" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-industry"></i> <span data-en="Production Department" data-ar="قسم الإنتاج">Production Department</span></h2>
+                <div class="section-subtitle" data-en="Operational Excellence and Production Optimization" data-ar="التميز التشغيلي وتحسين الإنتاج">Operational Excellence and Production Optimization</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Production Objectives & KPIs" data-ar="الأهداف الإنتاجية الرئيسية ومؤشرات الأداء الرئيسية">Key Production Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Production Strategic Goals:" data-ar="الأهداف الإستراتيجية الإنتاجية 2026:">2026 Production Strategic Goals:</h4>
+                    <ul>
+                        <li data-en="Increase kiln production to 95% of design capacity" data-ar="زيادة إنتاج الفرن إلى 95% من قدرة التصميم">Increase kiln production to 95% of design capacity</li>
+                        <li data-en="Reduce unplanned downtime by 30% through optimized operating procedures" data-ar="تقليل وقت التوقف غير المخطط له بنسبة 30٪ من خلال إجراءات التشغيل المحسنة">Reduce unplanned downtime by 30% through optimized operating procedures</li>
+                        <li data-en="Achieve production targets as per 2026 budget plan" data-ar="تحقيق أهداف الإنتاج وفقًا لخطة ميزانية 2026">Achieve production targets as per 2026 budget plan</li>
+                        <li data-en="Reduce overall production costs by 15%" data-ar="تقليل تكاليف الإنتاج الإجمالية بنسبة 15٪">Reduce overall production costs by 15%</li>
+                        <li data-en="Improve product quality to meet ASTM/EN international standards" data-ar="تحسين جودة المنتج لتلبية معايير ASTM/EN الدولية">Improve product quality to meet ASTM/EN international standards</li>
+                        <li data-en="Reduce raw material waste by 20%" data-ar="تقليل هدر المواد الخام بنسبة 20٪">Reduce raw material waste by 20%</li>
+                        <li data-en="Implement Expert Optimizer system for kiln control" data-ar="تنفيذ نظام Expert Optimizer للتحكم في الفرن">Implement Expert Optimizer system for kiln control</li>
+                        <li data-en="Reduce energy consumption per ton of cement produced" data-ar="تقليل استهلاك الطاقة لكل طن من الأسمنت المنتج">Reduce energy consumption per ton of cement produced</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-cogs"></i> <span data-en="Production Strategy Implementation" data-ar="تنفيذ استراتيجية الإنتاج">Production Strategy Implementation</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-fire card-icon"></i> <span data-en="Kiln Operations Enhancement" data-ar="تعزيز عمليات الفرن">Kiln Operations Enhancement</span></h4>
+                        <p data-en="Implement Expert Optimizer system for precise temperature control, improve raw mix homogenization, install coal reclaimer system, enhance Grate Cooler efficiency, and optimize kiln feed parameters." data-ar="تنفيذ نظام Expert Optimizer للتحكم الدقيق في درجة الحرارة، وتحسين تجانس الخليط الخام، وتركيب نظام استرجاع الفحم، وتعزيز كفاءة المبرد الشبكي، وتحسين معلمات تغذية الفرن.">Implement Expert Optimizer system for precise temperature control, improve raw mix homogenization, install coal reclaimer system, enhance Grate Cooler efficiency, and optimize kiln feed parameters.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-cogs card-icon"></i> <span data-en="Mill Optimization" data-ar="تحسين المطحنة">Mill Optimization</span></h4>
+                        <p data-en="Reduce emergency stoppages through preventive maintenance, increase mill output capacity, implement grinding aids for finish grinding, optimize power consumption, and improve grinding media efficiency." data-ar="تقليل التوقفات الطارئة من خلال الصيانة الوقائية، وزيادة قدرة إنتاج المطحنة، وتنفيذ مساعدات الطحن للطحن النهائي، وتحسين استهلاك الطاقة، وتحسين كفاءة وسائط الطحن.">Reduce emergency stoppages through preventive maintenance, increase mill output capacity, implement grinding aids for finish grinding, optimize power consumption, and improve grinding media efficiency.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-box card-icon"></i> <span data-en="Packing & Dispatch" data-ar="التعبئة والإرسال">Packing & Dispatch</span></h4>
+                        <p data-en="Upgrade silo systems to prevent blockages, achieve weighing accuracy of ±0.5 kg, improve packing line efficiency, reduce packing material waste, and optimize dispatch scheduling." data-ar="ترقية أنظمة الصوامع لمنع الانسدادات، تحقيق دقة الوزن ±0.5 كجم، تحسين كفاءة خط التعبئة، تقليل هدر مواد التعبئة، وتحسين جدولة الإرسال.">Upgrade silo systems to prevent blockages, achieve weighing accuracy of ±0.5 kg, improve packing line efficiency, reduce packing material waste, and optimize dispatch scheduling.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-chart-line card-icon"></i> <span data-en="Quality Control" data-ar="مراقبة الجودة">Quality Control</span></h4>
+                        <p data-en="Implement real-time quality monitoring systems, reduce rejection rate to ≤1%, maintain ISO 9001 certification, ensure compliance with ASTM/EN standards, and improve laboratory testing efficiency." data-ar="تنفيذ أنظمة مراقبة الجودة في الوقت الحقيقي، تقليل معدل الرفض إلى ≤1٪، الحفاظ على شهادة ISO 9001، ضمان الامتثال لمعايير ASTM/EN، وتحسين كفاءة اختبارات المختبر.">Implement real-time quality monitoring systems, reduce rejection rate to ≤1%, maintain ISO 9001 certification, ensure compliance with ASTM/EN standards, and improve laboratory testing efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Maintenance Department Section -->
+        <section id="maintenance" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-tools"></i> <span data-en="Maintenance Department" data-ar="قسم الصيانة">Maintenance Department</span></h2>
+                <div class="section-subtitle" data-en="Strategies for Efficient Operations and Plant Reliability" data-ar="استراتيجيات للعمليات الفعالة وموثوقية المصنع">Strategies for Efficient Operations and Plant Reliability</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="Primary Goals for 2026:" data-ar="الأهداف الرئيسية لعام 2026:">Primary Goals for 2026:</h4>
+                    <ul>
+                        <li data-en="Implement preventive & predictive maintenance strategies to reduce unplanned downtime by 30%" data-ar="تنفيذ استراتيجيات الصيانة الوقائية والتنبؤية لتقليل وقت التوقف غير المخطط له بنسبة 30٪">Implement preventive & predictive maintenance strategies to reduce unplanned downtime by 30%</li>
+                        <li data-en="Extend equipment life cycle through regular, data-driven maintenance interventions" data-ar="تمديد دورة حياة المعدات من خلال تدخلات الصيانة المنتظمة القائمة على البيانات">Extend equipment life cycle through regular, data-driven maintenance interventions</li>
+                        <li data-en="Improve safety compliance and reduce maintenance-related accidents by 40%" data-ar="تحسين الامتثال للسلامة وتقليل الحوادث المتعلقة بالصيانة بنسبة 40٪">Improve safety compliance and reduce maintenance-related accidents by 40%</li>
+                        <li data-en="Optimize spare parts inventory management to reduce costs by 15%" data-ar="تحسين إدارة مخزون قطع الغيار لتقليل التكاليف بنسبة 15٪">Optimize spare parts inventory management to reduce costs by 15%</li>
+                        <li data-en="Digitalize maintenance processes using CMMS (Computerized Maintenance Management System)" data-ar="رقمنة عمليات الصيانة باستخدام CMMS (نظام إدارة الصيانة الحاسوبية)">Digitalize maintenance processes using CMMS (Computerized Maintenance Management System)</li>
+                        <li data-en="Enhance maintenance team skills through specialized training programs" data-ar="تعزيز مهارات فريق الصيانة من خلال برامج التدريب المتخصصة">Enhance maintenance team skills through specialized training programs</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-clipboard-check"></i> <span data-en="Strategic Focus Areas" data-ar="مجالات التركيز الإستراتيجية">Strategic Focus Areas</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-search card-icon"></i> <span data-en="Preventive Maintenance" data-ar="الصيانة الوقائية">Preventive Maintenance</span></h4>
+                        <p data-en="Implement structured preventive maintenance planning for critical equipment like kilns, mills, and crushers. Customize maintenance intervals based on condition monitoring data to address issues before escalation." data-ar="تنفيذ تخطيط صيانة وقائية منظم للمعدات الحرجة مثل الأفران والمطاحن والكسارات. تخصيص فترات الصيانة بناءً على بيانات مراقبة الحالة لمعالجة المشكلات قبل تفاقمها.">Implement structured preventive maintenance planning for critical equipment like kilns, mills, and crushers. Customize maintenance intervals based on condition monitoring data to address issues before escalation.</p>
+                    </div>
+                    <div class="content-card">
+                        <h4><i class="fas fa-desktop card-icon"></i> <span data-en="Digital Transformation" data-ar="التحول الرقمي">Digital Transformation</span></h4>
+                        <p data-en="Deploy CMMS using WINCC & ERP software for centralized maintenance data management. Automate task scheduling, track asset performance in real-time, and enable data-driven decision making." data-ar="نشر نظام CMMS باستخدام برنامج WINCC و ERP لإدارة بيانات الصيانة المركزية. أتمتة جدولة المهام، وتتبع أداء الأصول في الوقت الحقيقي، وتمكين اتخاذ القرارات القائمة على البيانات.">Deploy CMMS using WINCC & ERP software for centralized maintenance data management. Automate task scheduling, track asset performance in real-time, and enable data-driven decision making.</p>
+                    </div>
+                    <div class="content-card">
+                        <h4><i class="fas fa-chart-line card-icon"></i> <span data-en="Condition Monitoring" data-ar="مراقبة الحالة">Condition Monitoring</span></h4>
+                        <p data-en="Implement routine inspections, thermographic analysis, and vibration monitoring to detect abnormalities before failures occur in critical assets. Use predictive maintenance tools for early warning systems." data-ar="تنفيذ عمليات التفتيش الروتينية والتحليل الحراري ومراقبة الاهتزازات للكشف عن التشوهات قبل حدوث الأعطال في الأصول الحرجة. استخدام أدوات الصيانة التنبؤية لأنظمة الإنذار المبكر.">Implement routine inspections, thermographic analysis, and vibration monitoring to detect abnormalities before failures occur in critical assets. Use predictive maintenance tools for early warning systems.</p>
+                    </div>
+                    <div class="content-card">
+                        <h4><i class="fas fa-cogs card-icon"></i> <span data-en="Equipment Focus" data-ar="التركيز على المعدات">Equipment Focus</span></h4>
+                        <p data-en="Develop specialized maintenance strategies for rotary kilns, ball mills, crushers, conveyor systems, and dust collectors operating in harsh conditions with extreme temperatures and abrasive materials." data-ar="تطوير استراتيجيات صيانة متخصصة للأفران الدوارة ومطاحن الكرات والكسارات وأنظمة الناقلات وأجهزة جمع الغبار التي تعمل في ظروف قاسية مع درجات حرارة متطرفة ومواد كاشطة.">Develop specialized maintenance strategies for rotary kilns, ball mills, crushers, conveyor systems, and dust collectors operating in harsh conditions with extreme temperatures and abrasive materials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mechanical Section -->
+        <section id="mechanical" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-cogs"></i> <span data-en="Mechanical Section" data-ar="القسم الميكانيكي">Mechanical Section</span></h2>
+                <div class="section-subtitle" data-en="Equipment Reliability and Performance Optimization" data-ar="موثوقية المعدات وتحسين الأداء">Equipment Reliability and Performance Optimization</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Mechanical Maintenance Goals:" data-ar="أهداف الصيانة الميكانيكية 2026:">2026 Mechanical Maintenance Goals:</h4>
+                    <ul>
+                        <li data-en="Improve equipment availability to 95% through preventive maintenance" data-ar="تحسين توفر المعدات إلى 95٪ من خلال الصيانة الوقائية">Improve equipment availability to 95% through preventive maintenance</li>
+                        <li data-en="Reduce maintenance costs by 15% through optimized spare parts management" data-ar="تقليل تكاليف الصيانة بنسبة 15٪ من خلال إدارة قطع الغيار المحسنة">Reduce maintenance costs by 15% through optimized spare parts management</li>
+                        <li data-en="Implement advanced condition monitoring tools for critical equipment" data-ar="تنفيذ أدوات مراقبة الحالة المتقدمة للمعدات الحرجة">Implement advanced condition monitoring tools for critical equipment</li>
+                        <li data-en="Standardize maintenance procedures using C-WORKS software" data-ar="توحيد إجراءات الصيانة باستخدام برنامج C-WORKS">Standardize maintenance procedures using C-WORKS software</li>
+                        <li data-en="Enhance manpower utilization and develop technical skills" data-ar="تعزيز استخدام القوى العاملة وتطوير المهارات التقنية">Enhance manpower utilization and develop technical skills</li>
+                        <li data-en="Address all critical equipment issues identified in 2025 assessment" data-ar="معالجة جميع مشكلات المعدات الحرجة التي تم تحديدها في تقييم 2025">Address all critical equipment issues identified in 2025 assessment</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-wrench"></i> <span data-en="Critical Equipment Focus Areas" data-ar="مجالات التركيز على المعدات الحرجة">Critical Equipment Focus Areas</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-industry card-icon"></i> <span data-en="Kiln System Maintenance" data-ar="صيانة نظام الفرن">Kiln System Maintenance</span></h4>
+                        <p data-en="Thrust roller replacement, inlet seal overhaul, burner gearbox repair. Regular inspection of kiln shell for wear/cracks, lubrication of drive system, and periodic replacement of refractory lining." data-ar="استبدال بكرات الدفع، إصلاح مدخل الإغلاق، إصلاح صندوق تروس الموقد. الفحص الدوري لقشرة الفرن للتآكل/الشقوق، تزييم نظام القيادة، واستبدال البطانة الحرارية بشكل دوري.">Thrust roller replacement, inlet seal overhaul, burner gearbox repair. Regular inspection of kiln shell for wear/cracks, lubrication of drive system, and periodic replacement of refractory lining.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-cogs card-icon"></i> <span data-en="Raw Mill Area" data-ar="منطقة مطحنة المواد الخام">Raw Mill Area</span></h4>
+                        <p data-en="Complete seal air line replacement, grinding roller arm repairs, table segment replacement, drag chain system improvements, and spare grinding roller assembly procurement." data-ar="استبدال خط هواء الختم بالكامل، إصلاح ذراع أسطوانة الطحن، استبدال قطاعات الطاولة، تحسينات نظام السلسلة السحب، وتوريد مجموعة أسطوانة الطحن الاحتياطية.">Complete seal air line replacement, grinding roller arm repairs, table segment replacement, drag chain system improvements, and spare grinding roller assembly procurement.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-snowflake card-icon"></i> <span data-en="Cooler & Clinker Handling" data-ar="المبرد وتداول الكلنكر">Cooler & Clinker Handling</span></h4>
+                        <p data-en="Cooler internal spares replacement, drag chain system redesign, heat exchanger replacement, clinker crusher shaft repair, and process fan impeller replacement." data-ar="استبدال قطع الغيار الداخلية للمبرد، إعادة تصميم نظام السلسلة السحب، استبدال مبادل الحرارة، إصلاح عمود كسارة الكلنكر، واستبدال دافعة مروحة العملية.">Cooler internal spares replacement, drag chain system redesign, heat exchanger replacement, clinker crusher shaft repair, and process fan impeller replacement.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-fire card-icon"></i> <span data-en="Coal Mill Area" data-ar="منطقة مطحنة الفحم">Coal Mill Area</span></h4>
+                        <p data-en="Seal air line repairs, rotary feeder gearbox maintenance, grinding chamber spare parts management, roots blower replacement, and main gearbox lubrication system maintenance." data-ar="إصلاحات خط هواء الختم، صيانة صندوق تروس المغذي الدوار، إدارة قطع غيار غرفة الطحن، استبدال منفاخ الجذور، وصيانة نظام تزييت صندوق التروس الرئيسي.">Seal air line repairs, rotary feeder gearbox maintenance, grinding chamber spare parts management, roots blower replacement, and main gearbox lubrication system maintenance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Electrical Section -->
+        <section id="electrical" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-bolt"></i> <span data-en="Electrical Section" data-ar="القسم الكهربائي">Electrical Section</span></h2>
+                <div class="section-subtitle" data-en="Power System Reliability and Electrical Safety Management" data-ar="موثوقية نظام الطاقة وإدارة السلامة الكهربائية">Power System Reliability and Electrical Safety Management</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Electrical Strategy:" data-ar="الاستراتيجية الكهربائية 2026:">2026 Electrical Strategy:</h4>
+                    <ul>
+                        <li data-en="Enhance preventive and predictive maintenance across all plant areas" data-ar="تعزيز الصيانة الوقائية والتنبؤية في جميع مناطق المصنع">Enhance preventive and predictive maintenance across all plant areas</li>
+                        <li data-en="Replace aging switchgear and electrical panels for improved reliability" data-ar="استبدال لوحات التبديل الكهربائية والشواحن الكهربائية القديمة لتحسين الموثوقية">Replace aging switchgear and electrical panels for improved reliability</li>
+                        <li data-en="Improve substation environments and implement proper cable management" data-ar="تحسين بيئات محطة المحولات وتنفيذ إدارة كابلات مناسبة">Improve substation environments and implement proper cable management</li>
+                        <li data-en="Implement RAMCO ERP system for efficient work order management" data-ar="تنفيذ نظام RAMCO ERP لإدارة أوامر العمل بكفاءة">Implement RAMCO ERP system for efficient work order management</li>
+                        <li data-en="Upgrade power distribution capacity in colony area by 30%" data-ar="ترقية سعة توزيع الطاقة في منطقة المستعمرة بنسبة 30٪">Upgrade power distribution capacity in colony area by 30%</li>
+                        <li data-en="Develop technical skills through comprehensive training programs" data-ar="تطوير المهارات التقنية من خلال برامج تدريبية شاملة">Develop technical skills through comprehensive training programs</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-th-large"></i> <span data-en="Plant Area Improvements Plan" data-ar="خطة تحسينات منطقة المصنع">Plant Area Improvements Plan</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-power-off card-icon"></i> <span data-en="Power Distribution Upgrades" data-ar="ترقيات توزيع الطاقة">Power Distribution Upgrades</span></h4>
+                        <p data-en="Replace 33KV main incomer switchgear, reroute power cables to utility buildings, upgrade colony distribution system, extend overhead network to new buildings, and replace old AC units." data-ar="استبدال لوحة التبديل الرئيسية 33KV، إعادة توجيه كابلات الطاقة إلى مباني المرافق، ترقية نظام توزيع المستعمرة، تمديد الشبكة العلوية إلى المباني الجديدة، واستبدال وحدات التكييف القديمة.">Replace 33KV main incomer switchgear, reroute power cables to utility buildings, upgrade colony distribution system, extend overhead network to new buildings, and replace old AC units.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-motorcycle card-icon"></i> <span data-en="Critical Equipment Maintenance" data-ar="صيانة المعدات الحرجة">Critical Equipment Maintenance</span></h4>
+                        <p data-en="Arrange spare MV motors (355KW, 6.6KV), replace VFDs for air blowers, rehabilitate train loader systems, upgrade MCC substation AC systems, and improve electrical panel environments." data-ar="ترتيب محركات MV احتياطية (355KW، 6.6KV)، استبدال محركات VFD لمنافخ الهواء، إعادة تأهيل أنظمة تحميل القطارات، ترقية أنظمة تكييف محطة MCC، وتحسين بيئات اللوحات الكهربائية.">Arrange spare MV motors (355KW, 6.6KV), replace VFDs for air blowers, rehabilitate train loader systems, upgrade MCC substation AC systems, and improve electrical panel environments.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-tools card-icon"></i> <span data-en="Tools & Infrastructure" data-ar="الأدوات والبنية التحتية">Tools & Infrastructure</span></h4>
+                        <p data-en="Acquire manlift vehicle, electric bikes for mobility, SKF induction heaters, bearing handling tools, hydraulic jack trollies (3 Ton capacity), and renew hand tools inventory." data-ar="اقتناء مركبة رفع العمال، دراجات كهربائية للتنقل، سخانات حث SKF، أدوات التعامل مع المحامل، عربات الرافعة الهيدروليكية (سعة 3 طن)، وتجديد مخزون الأدوات اليدوية.">Acquire manlift vehicle, electric bikes for mobility, SKF induction heaters, bearing handling tools, hydraulic jack trollies (3 Ton capacity), and renew hand tools inventory.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-graduation-cap card-icon"></i> <span data-en="Training & Development" data-ar="التدريب والتطوير">Training & Development</span></h4>
+                        <p data-en="Implement training programs for engineers (maintenance management, power system analysis), foremen (supervision skills, VFD/PLC), technicians (power distribution, MCCs), and AC technicians." data-ar="تنفيذ برامج تدريبية للمهندسين (إدارة الصيانة، تحليل أنظمة الطاقة)، للمشرفين (مهارات الإشراف، VFD/PLC)، للفنيين (توزيع الطاقة، MCCs)، وفنيي التكييف.">Implement training programs for engineers (maintenance management, power system analysis), foremen (supervision skills, VFD/PLC), technicians (power distribution, MCCs), and AC technicians.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instrumentation & DCS Section -->
+        <section id="instrumentation" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-sliders-h"></i> <span data-en="Instrumentation & DCS Section" data-ar="قسم الأجهزة ونظام التحكم الموزع">Instrumentation & DCS Section</span></h2>
+                <div class="section-subtitle" data-en="Control System Accuracy and Process Optimization" data-ar="دقة نظام التحكم وتحسين العملية">Control System Accuracy and Process Optimization</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Instrumentation Goals:" data-ar="أهداف الأجهزة 2026:">2026 Instrumentation Goals:</h4>
+                    <ul>
+                        <li data-en="Minimize downtime by eliminating recurring shutdown failures" data-ar="تقليل وقت التوقف إلى الحد الأدنى من خلال القضاء على أعطال الإيقاف المتكررة">Minimize downtime by eliminating recurring shutdown failures</li>
+                        <li data-en="Improve calibration accuracy to within ±0.5% for all critical instruments" data-ar="تحسين دقة المعايرة إلى ضمن ±0.5٪ لجميع الأجهزة الحرجة">Improve calibration accuracy to within ±0.5% for all critical instruments</li>
+                        <li data-en="Protect cables and components from mechanical/environmental damage" data-ar="حماية الكابلات والمكونات من التلف الميكانيكي/البيئي">Protect cables and components from mechanical/environmental damage</li>
+                        <li data-en="Establish robust spare parts procurement strategy for critical items" data-ar="إنشاء استراتيجية قوية لتوريد قطع الغيار للعناصر الحرجة">Establish robust spare parts procurement strategy for critical items</li>
+                        <li data-en="Support proactive maintenance program to reduce emergency interventions" data-ar="دعم برنامج الصيانة الاستباقية لتقليل التدخلات الطارئة">Support proactive maintenance program to reduce emergency interventions</li>
+                        <li data-en="Upgrade DCS servers and engineering stations for improved reliability" data-ar="ترقية خوادم DCS ومحطات الهندسة لتحسين الموثوقية">Upgrade DCS servers and engineering stations for improved reliability</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-microchip"></i> <span data-en="System Improvements Strategy" data-ar="استراتيجية تحسين النظام">System Improvements Strategy</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-server card-icon"></i> <span data-en="DCS/PLC Systems Upgrade" data-ar="ترقية أنظمة DCS/PLC">DCS/PLC Systems Upgrade</span></h4>
+                        <p data-en="Upgrade DCS servers and engineering stations, replace PLC modules, improve panel ventilation systems, address communication failures, install proper cooling for control panels, and replace backup batteries." data-ar="ترقية خوادم DCS ومحطات الهندسة، استبدال وحدات PLC، تحسين أنظمة التهوية للوحات، معالجة أعطال الاتصالات، تركيب تبريد مناسب للوحات التحكم، واستبدال البطاريات الاحتياطية.">Upgrade DCS servers and engineering stations, replace PLC modules, improve panel ventilation systems, address communication failures, install proper cooling for control panels, and replace backup batteries.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-tachometer-alt card-icon"></i> <span data-en="Sensors & Analyzers Maintenance" data-ar="صيانة المستشعرات والمحللات">Sensors & Analyzers Maintenance</span></h4>
+                        <p data-en="Replace failed thermocouples, RTDs, and speed sensors. Maintain kiln gas analyzers with regular filter replacement, install new kiln shell scanner, and calibrate coal mill analyzers quarterly." data-ar="استبدال الثرموكوبلات المعطلة، ومستشعرات RTD، ومستشعرات السرعة. صيانة محللات غاز الفرن مع استبدال المرشح بانتظام، تركيب ماسح جديد لقشرة الفرن، ومعايرة محللات مطحنة الفحم ربع سنويًا.">Replace failed thermocouples, RTDs, and speed sensors. Maintain kiln gas analyzers with regular filter replacement, install new kiln shell scanner, and calibrate coal mill analyzers quarterly.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-weight card-icon"></i> <span data-en="Weighing Systems Calibration" data-ar="معايرة أنظمة الوزن">Weighing Systems Calibration</span></h4>
+                        <p data-en="Implement scheduled calibration for weigh feeders, weigh scales, and weighbridges. Perform drop-test calibration during every shutdown and verify accuracy after maintenance activities." data-ar="تنفيذ المعايرة المجدولة لمغذيات الوزن، ومقاييس الوزن، وجسور الوزن. إجراء معايرة اختبار السقوط أثناء كل إيقاف التشغيل والتحقق من الدقة بعد أنشطة الصيانة.">Implement scheduled calibration for weigh feeders, weigh scales, and weighbridges. Perform drop-test calibration during every shutdown and verify accuracy after maintenance activities.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-wrench card-icon"></i> <span data-en="Hydraulic Control Systems" data-ar="أنظمة التحكم الهيدروليكية">Hydraulic Control Systems</span></h4>
+                        <p data-en="Monitor hydraulic pressure transmitters, replace faulty solenoid valves, check speed controllers regularly, coordinate with mechanical team for system issues, and prevent pressure spikes." data-ar="مراقبة أجهزة إرسال الضغط الهيدروليكي، استبدال صمامات الملف اللولبي المعيبة، فحص وحدات التحكم في السرعة بانتظام، التنسيق مع الفريق الميكانيكي لمشكلات النظام، ومنع ارتفاع الضغط المفاجئ.">Monitor hydraulic pressure transmitters, replace faulty solenoid valves, check speed controllers regularly, coordinate with mechanical team for system issues, and prevent pressure spikes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heavy Equipment Section -->
+        <section id="heavy-equipment" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-truck-monster"></i> <span data-en="Heavy Equipment Workshop" data-ar="ورشة المعدات الثقيلة">Heavy Equipment Workshop</span></h2>
+                <div class="section-subtitle" data-en="Mobile Equipment Maintenance and Fleet Management" data-ar="صيانة المعدات المتنقلة وإدارة الأسطول">Mobile Equipment Maintenance and Fleet Management</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Heavy Equipment Strategy:" data-ar="استراتيجية المعدات الثقيلة 2026:">2026 Heavy Equipment Strategy:</h4>
+                    <ul>
+                        <li data-en="Ensure 95% availability of mobile equipment fleet for quarry and plant operations" data-ar="ضمان توفر 95٪ من أسطول المعدات المتنقلة لعمليات المحجر والمصنع">Ensure 95% availability of mobile equipment fleet for quarry and plant operations</li>
+                        <li data-en="Reduce equipment breakdown time by 25% through preventive maintenance" data-ar="تقليل وقت تعطل المعدات بنسبة 25٪ من خلال الصيانة الوقائية">Reduce equipment breakdown time by 25% through preventive maintenance</li>
+                        <li data-en="Optimize spare parts inventory for 50 critical equipment items" data-ar="تحسين مخزون قطع الغيار لـ 50 عنصرًا من المعدات الحرجة">Optimize spare parts inventory for 50 critical equipment items</li>
+                        <li data-en="Implement digital tracking system for equipment maintenance history" data-ar="تنفيذ نظام تتبع رقمي لتاريخ صيانة المعدات">Implement digital tracking system for equipment maintenance history</li>
+                        <li data-en="Develop specialized skills for heavy equipment repair and maintenance" data-ar="تطوير مهارات متخصصة لإصلاح وصيانة المعدات الثقيلة">Develop specialized skills for heavy equipment repair and maintenance</li>
+                        <li data-en="Improve workshop safety standards and operational efficiency" data-ar="تحسين معايير السلامة في الورشة والكفاءة التشغيلية">Improve workshop safety standards and operational efficiency</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-tools"></i> <span data-en="Equipment Maintenance Focus Areas" data-ar="مجالات التركيز على صيانة المعدات">Equipment Maintenance Focus Areas</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-truck-loading card-icon"></i> <span data-en="Mobile Fleet Management" data-ar="إدارة الأسطول المتنقل">Mobile Fleet Management</span></h4>
+                        <p data-en="Maintain haul trucks, loaders, excavators, and dozers used in quarry operations. Implement scheduled maintenance programs, oil analysis, and component replacement cycles." data-ar="صيانة شاحنات النقل، واللوادر، والحفارات، والجرافات المستخدمة في عمليات المحجر. تنفيذ برامج الصيانة المجدولة، وتحليل الزيوت، ودورات استبدال المكونات.">Maintain haul trucks, loaders, excavators, and dozers used in quarry operations. Implement scheduled maintenance programs, oil analysis, and component replacement cycles.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-crane card-icon"></i> <span data-en="Specialized Equipment Maintenance" data-ar="صيانة المعدات المتخصصة">Specialized Equipment Maintenance</span></h4>
+                        <p data-en="Service mobile cranes (including 260-ton capacity), manlifts, forklifts, and other specialized equipment supporting maintenance and plant operations." data-ar="خدمة الرافعات المتحركة (بما في ذلك سعة 260 طنًا)، ورفع العمال، والرافعات الشوكية، والمعدات المتخصصة الأخرى التي تدعم الصيانة وعمليات المصنع.">Service mobile cranes (including 260-ton capacity), manlifts, forklifts, and other specialized equipment supporting maintenance and plant operations.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-oil-can card-icon"></i> <span data-en="Preventive Maintenance Programs" data-ar="برامج الصيانة الوقائية">Preventive Maintenance Programs</span></h4>
+                        <p data-en="Implement condition monitoring for all heavy equipment, establish maintenance schedules based on operating hours, and use predictive maintenance tools for early fault detection." data-ar="تنفيذ مراقبة الحالة لجميع المعدات الثقيلة، وإنشاء جداول الصيانة بناءً على ساعات التشغيل، واستخدام أدوات الصيانة التنبؤية للكشف المبكر عن الأعطال.">Implement condition monitoring for all heavy equipment, establish maintenance schedules based on operating hours, and use predictive maintenance tools for early fault detection.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-clipboard-check card-icon"></i> <span data-en="Workshop Improvements" data-ar="تحسينات الورشة">Workshop Improvements</span></h4>
+                        <p data-en="Upgrade workshop facilities, implement 5S methodology, improve tool management systems, and enhance safety protocols for heavy equipment maintenance." data-ar="ترقية مرافق الورشة، تنفيذ منهجية 5S، تحسين أنظمة إدارة الأدوات، وتعزيز بروتوكولات السلامة لصيانة المعدات الثقيلة.">Upgrade workshop facilities, implement 5S methodology, improve tool management systems, and enhance safety protocols for heavy equipment maintenance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Procurement Department -->
+        <section id="procurement" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-shopping-cart"></i> <span data-en="Procurement Department" data-ar="قسم المشتريات">Procurement Department</span></h2>
+                <div class="section-subtitle" data-en="Supply Chain Optimization and Strategic Sourcing" data-ar="تحسين سلسلة التوريد والشراء الاستراتيجي">Supply Chain Optimization and Strategic Sourcing</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Procurement Strategic Goals:" data-ar="الأهداف الإستراتيجية للمشتريات 2026:">2026 Procurement Strategic Goals:</h4>
+                    <ul>
+                        <li data-en="Reduce total procurement cost by 8-10% through strategic sourcing and bulk purchases" data-ar="تقليل إجمالي تكلفة المشتريات بنسبة 8-10٪ من خلال الشراء الاستراتيجي والمشتريات بالجملة">Reduce total procurement cost by 8-10% through strategic sourcing and bulk purchases</li>
+                        <li data-en="Increase supplier reliability to 95% with improved vendor management" data-ar="زيادة موثوقية الموردين إلى 95٪ مع تحسين إدارة البائعين">Increase supplier reliability to 95% with improved vendor management</li>
+                        <li data-en="Implement digital procurement tools to automate 60% of routine purchasing" data-ar="تنفيذ أدوات المشتريات الرقمية لأتمتة 60٪ من المشتريات الروتينية">Implement digital procurement tools to automate 60% of routine purchasing</li>
+                        <li data-en="Ensure 100% availability of critical spares to avoid production stoppages" data-ar="ضمان توفر 100٪ من قطع الغيار الحرجة لتجنب توقفات الإنتاج">Ensure 100% availability of critical spares to avoid production stoppages</li>
+                        <li data-en="Achieve 15% of total spend with sustainable/green vendors" data-ar="تحقيق 15٪ من إجمالي الإنفاق مع بائعين مستدامين/أخضر">Achieve 15% of total spend with sustainable/green vendors</li>
+                        <li data-en="Improve inventory turnover by 20% through better demand forecasting" data-ar="تحسين معدل دوران المخزون بنسبة 20٪ من خلال التنبؤ الأفضل بالطلب">Improve inventory turnover by 20% through better demand forecasting</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-boxes"></i> <span data-en="Spend Categories & Strategic Approach" data-ar="فئات الإنفاق والنهج الاستراتيجي">Spend Categories & Strategic Approach</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-mountain card-icon"></i> <span data-en="Raw Materials (60-70% of spend)" data-ar="المواد الخام (60-70٪ من الإنفاق)">Raw Materials (60-70% of spend)</span></h4>
+                        <p data-en="Multi-supplier approach for limestone, gypsum, coal, plastic bags, clay, fuels. Establish safety stock for 30-45 days. Use annual/multi-year contracts for price stability." data-ar="نهج متعدد الموردين للحجر الجيري والجبس والفحم والأكياس البلاستيكية والطين والوقود. إنشاء مخزون أمان لمدة 30-45 يومًا. استخدام عقود سنوية/متعددة السنوات لاستقرار الأسعار.">Multi-supplier approach for limestone, gypsum, coal, plastic bags, clay, fuels. Establish safety stock for 30-45 days. Use annual/multi-year contracts for price stability.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-cogs card-icon"></i> <span data-en="Spare Parts & MRO (15-20%)" data-ar="قطع الغيار وصيانة وتشغيل المعدات (15-20٪)">Spare Parts & MRO (15-20%)</span></h4>
+                        <p data-en="Maintain Critical Spare Parts List (CSP). Set Frame Agreements with OEMs. Plan procurement ahead of shutdowns. Optimize inventory of crusher parts, kiln spares, mill components." data-ar="الحفاظ على قائمة قطع الغيار الحرجة (CSP). وضع اتفاقيات إطارية مع الشركات المصنعة للمعدات الأصلية. تخطيط المشتريات قبل الإيقاف. تحسين مخزون أجزاء الكسارة، وقطع غيار الفرن، ومكونات المطحنة.">Maintain Critical Spare Parts List (CSP). Set Frame Agreements with OEMs. Plan procurement ahead of shutdowns. Optimize inventory of crusher parts, kiln spares, mill components.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-industry card-icon"></i> <span data-en="Equipment & CAPEX Procurement" data-ar="مشتريات المعدات والنفقات الرأسمالية">Equipment & CAPEX Procurement</span></h4>
+                        <p data-en="Competitive tendering for kiln upgrades, VRM rollers, packing line modernization. Vendor benchmarking (Europe, China, India). Focus on energy efficiency projects (WHR, VFDs, Solar)." data-ar="مناقصة تنافسية لترقيات الفرن، بكرات VRM، تحديث خط التعبئة. تقييم البائعين (أوروبا، الصين، الهند). التركيز على مشاريع كفاءة الطاقة (استرداد الحرارة المفقودة، محركات VFD، الطاقة الشمسية).">Competitive tendering for kiln upgrades, VRM rollers, packing line modernization. Vendor benchmarking (Europe, China, India). Focus on energy efficiency projects (WHR, VFDs, Solar).</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-concierge-bell card-icon"></i> <span data-en="Services Procurement" data-ar="شراء الخدمات">Services Procurement</span></h4>
+                        <p data-en="Annual contracts with KPIs for maintenance shutdown services, transportation & logistics, calibration services, security & facility services. Quarterly performance evaluations." data-ar="عقود سنوية مع مؤشرات أداء رئيسية لخدمات إيقاف الصيانة، والنقل والخدمات اللوجستية، وخدمات المعايرة، وخدمات الأمن والمرافق. تقييمات الأداء ربع السنوية.">Annual contracts with KPIs for maintenance shutdown services, transportation & logistics, calibration services, security & facility services. Quarterly performance evaluations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industrial Services Section -->
+        <section id="industrial-services" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-industry"></i> <span data-en="Industrial Services Department" data-ar="قسم الخدمات الصناعية">Industrial Services Department</span></h2>
+                <div class="section-subtitle" data-en="Utilities and Support Systems Maintenance Strategy" data-ar="استراتيجية صيانة المرافق وأنظمة الدعم">Utilities and Support Systems Maintenance Strategy</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 Maintenance Strategy Goals:" data-ar="أهداف استراتيجية الصيانة 2026:">2026 Maintenance Strategy Goals:</h4>
+                    <ul>
+                        <li data-en="Minimize unplanned downtime of critical utilities to less than 2%" data-ar="تقليل وقت التوقف غير المخطط له للمرافق الحرجة إلى أقل من 2٪">Minimize unplanned downtime of critical utilities to less than 2%</li>
+                        <li data-en="Increase equipment lifespan by 20% through preventive maintenance" data-ar="زيادة عمر المعدات بنسبة 20٪ من خلال الصيانة الوقائية">Increase equipment lifespan by 20% through preventive maintenance</li>
+                        <li data-en="Ensure safety compliance and production continuity" data-ar="ضمان الامتثال للسلامة واستمرارية الإنتاج">Ensure safety compliance and production continuity</li>
+                        <li data-en="Maintain dust emissions below regulatory limits (15 mg/m³)" data-ar="الحفاظ على انبعاثات الغبار أقل من الحدود التنظيمية (15 مجم/م³)">Maintain dust emissions below regulatory limits (15 mg/m³)</li>
+                        <li data-en="Reduce energy consumption by 5% through system optimization" data-ar="تقليل استهلاك الطاقة بنسبة 5٪ من خلال تحسين النظام">Reduce energy consumption by 5% through system optimization</li>
+                        <li data-en="Implement reliability-centered maintenance approach for all systems" data-ar="تنفيذ نهج الصيانة المركزة على الموثوقية لجميع الأنظمة">Implement reliability-centered maintenance approach for all systems</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-cogs"></i> <span data-en="Equipment Maintenance Plans" data-ar="خطط صيانة المعدات">Equipment Maintenance Plans</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-tint card-icon"></i> <span data-en="Water Pumps Maintenance" data-ar="صيانة مضخات المياه">Water Pumps Maintenance</span></h4>
+                        <p data-en="Monthly inspections, quarterly vibration analysis, annual overhauls. Target: ≥90% availability, 20% MTBF improvement, 5% energy consumption reduction. Covers raw water, cooling water, process, and firefighting pumps." data-ar="عمليات تفتيش شهرية، تحليل اهتزاز ربع سنوي، إصلاحات سنوية. الهدف: ≥90٪ توفر، تحسين 20٪ في متوسط الوقت بين الأعطال، تقليل استهلاك الطاقة بنسبة 5٪. يغطي مضخات المياه الخام، ومياه التبريد، والعملية، ومكافحة الحرائق.">Monthly inspections, quarterly vibration analysis, annual overhauls. Target: ≥90% availability, 20% MTBF improvement, 5% energy consumption reduction. Covers raw water, cooling water, process, and firefighting pumps.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-wind card-icon"></i> <span data-en="Air Compressors Maintenance" data-ar="صيانة ضواغط الهواء">Air Compressors Maintenance</span></h4>
+                        <p data-en="Monthly leak inspections, quarterly oil changes, annual overhauls. Target: ≥90% availability, zero unexpected shutdowns, reduce air leakage below 10%. Covers rotary screw compressors and air dryers." data-ar="عمليات تفتيش التسرب الشهرية، تغيير الزيت ربع السنوي، إصلاحات سنوية. الهدف: ≥90٪ توفر، صفر إيقاف غير متوقع، تقليل تسرب الهواء إلى أقل من 10٪. يغطي ضواغط البراغي الدوارة ومجففات الهواء.">Monthly leak inspections, quarterly oil changes, annual overhauls. Target: ≥90% availability, zero unexpected shutdowns, reduce air leakage below 10%. Covers rotary screw compressors and air dryers.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-filter card-icon"></i> <span data-en="Dust Collectors Maintenance" data-ar="صيانة جامعات الغبار">Dust Collectors Maintenance</span></h4>
+                        <p data-en="Monthly bag inspections, quarterly valve servicing, annual bag replacement. Target: Bag filter life ≥24 months, reduce maintenance-related downtime by 10%. Covers baghouses in quarry, raw mill, kiln, cooler, packing plant." data-ar="فحص الأكياس شهريًا، خدمة الصمامات ربع السنوية، استبدال الأكياس سنويًا. الهدف: عمر مرشح الأكياس ≥24 شهرًا، تقليل وقت التوقف المرتبط بالصيانة بنسبة 10٪. يغطي منازل الأكياس في المحجر، ومطحنة المواد الخام، والفرن، والمبرد، ومصنع التعبئة.">Monthly bag inspections, quarterly valve servicing, annual bag replacement. Target: Bag filter life ≥24 months, reduce maintenance-related downtime by 10%. Covers baghouses in quarry, raw mill, kiln, cooler, packing plant.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HSE Section -->
+        <section id="hse" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-shield-alt"></i> <span data-en="Health, Safety & Environment (HSE)" data-ar="الصحة والسلامة والبيئة">Health, Safety & Environment (HSE)</span></h2>
+                <div class="section-subtitle" data-en="Zero Harm Strategy and Regulatory Compliance Management" data-ar="استراتيجية الضرر صفر وإدارة الامتثال التنظيمي">Zero Harm Strategy and Regulatory Compliance Management</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 HSE Vision & Goals:" data-ar="رؤية وأهداف الصحة والسلامة والبيئة 2026:">2026 HSE Vision & Goals:</h4>
+                    <ul>
+                        <li data-en="Achieve 'Zero Harm' to all personnel and minimize environmental impact" data-ar="تحقيق 'الضرر صفر' لجميع الموظفين وتقليل التأثير البيئي">Achieve 'Zero Harm' to all personnel and minimize environmental impact</li>
+                        <li data-en="Update comprehensive risk assessments and HSE management system" data-ar="تحديث تقييمات المخاطر الشاملة ونظام إدارة الصحة والسلامة والبيئة">Update comprehensive risk assessments and HSE management system</li>
+                        <li data-en="Conduct internal HSE training for 100% of employees" data-ar="إجراء تدريب داخلي للصحة والسلامة والبيئة لـ 100٪ من الموظفين">Conduct internal HSE training for 100% of employees</li>
+                        <li data-en="Send key staff for external IOSH, OSHA, NEBOSH certifications" data-ar="إرسال الموظفين الرئيسيين للحصول على شهادات IOSH و OSHA و NEBOSH الخارجية">Send key staff for external IOSH, OSHA, NEBOSH certifications</li>
+                        <li data-en="Rehabilitate fire fighting systems in critical areas" data-ar="إعادة تأهيل أنظمة مكافحة الحرائق في المناطق الحرجة">Rehabilitate fire fighting systems in critical areas</li>
+                        <li data-en="Improve quality and effectiveness of routine HSE activities" data-ar="تحسين جودة وفعالية أنشطة الصحة والسلامة والبيئة الروتينية">Improve quality and effectiveness of routine HSE activities</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-clipboard-list"></i> <span data-en="Strategic Initiatives & Programs" data-ar="المبادرات والبرامج الإستراتيجية">Strategic Initiatives & Programs</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-user-shield card-icon"></i> <span data-en="Safety Activities Program" data-ar="برنامج أنشطة السلامة">Safety Activities Program</span></h4>
+                        <p data-en="Daily site inspections, work permit systems, incident investigations, monthly fire system checks, weekly toolbox meetings, management safety walks, and compliance monitoring." data-ar="عمليات تفتيش الموقع اليومية، أنظمة تصاريح العمل، تحقيقات الحوادث، فحوصات أنظمة الحريق الشهرية، اجتماعات صندوق الأدوات الأسبوعية، جولات السلامة الإدارية، ومراقبة الامتثال.">Daily site inspections, work permit systems, incident investigations, monthly fire system checks, weekly toolbox meetings, management safety walks, and compliance monitoring.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-graduation-cap card-icon"></i> <span data-en="Comprehensive Training Programs" data-ar="برامج تدريبية شاملة">Comprehensive Training Programs</span></h4>
+                        <p data-en="Emergency response training, fire fighting (40% of employees), manual handling, first aid, electrical safety (30% of employees), ISO 45001 awareness, and external certification courses." data-ar="تدريب الاستجابة للطوارئ، مكافحة الحرائق (40٪ من الموظفين)، التعامل اليدوي، الإسعافات الأولية، السلامة الكهربائية (30٪ من الموظفين)، التوعية بـ ISO 45001، ودورات الشهادات الخارجية.">Emergency response training, fire fighting (40% of employees), manual handling, first aid, electrical safety (30% of employees), ISO 45001 awareness, and external certification courses.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-project-diagram card-icon"></i> <span data-en="Key HSE Projects 2026" data-ar="مشاريع الصحة والسلامة والبيئة الرئيسية 2026">Key HSE Projects 2026</span></h4>
+                        <p data-en="Update risk assessment study, develop HSE manual & procedures, implement HSEMS requirements, rehabilitate fire systems in coal mill and oil tanks, and upgrade safety equipment." data-ar="تحديث دراسة تقييم المخاطر، تطوير دليل وإجراءات الصحة والسلامة والبيئة، تنفيذ متطلبات نظام إدارة الصحة والسلامة والبيئة، إعادة تأهيل أنظمة الحريق في مطحنة الفحم وخزانات النفط، وترقية معدات السلامة.">Update risk assessment study, develop HSE manual & procedures, implement HSEMS requirements, rehabilitate fire systems in coal mill and oil tanks, and upgrade safety equipment.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-tools card-icon"></i> <span data-en="Resource Allocation & Budget" data-ar="تخصيص الموارد والميزانية">Resource Allocation & Budget</span></h4>
+                        <p data-en="Additional safety officers, new ambulance vehicle, dust measurement instruments, LOTO equipment, enhanced PPE supplies, dedicated training budget for external courses." data-ar="ضباط سلامة إضافيين، مركبة إسعاف جديدة، أدوات قياس الغبار، معدات LOTO، إمدادات معدات الحماية الشخصية المعززة، ميزانية تدريب مخصصة للدورات الخارجية.">Additional safety officers, new ambulance vehicle, dust measurement instruments, LOTO equipment, enhanced PPE supplies, dedicated training budget for external courses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HR Department -->
+        <section id="hr" class="department-section page-break">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> <span data-en="Human Resources Department" data-ar="قسم الموارد البشرية">Human Resources Department</span></h2>
+                <div class="section-subtitle" data-en="Workforce Optimization, Talent Development & HR Digitalization" data-ar="تحسين القوى العاملة، وتطوير المواهب، ورقمنة الموارد البشرية">Workforce Optimization, Talent Development & HR Digitalization</div>
+            </div>
+            <div class="section-content">
+                <h3><i class="fas fa-bullseye"></i> <span data-en="Key Objectives & KPIs" data-ar="الأهداف الرئيسية ومؤشرات الأداء الرئيسية">Key Objectives & KPIs</span></h3>
+                <div class="key-objectives">
+                    <h4 data-en="2026 HR Strategic Focus Areas:" data-ar="مجالات التركيز الإستراتيجية للموارد البشرية 2026:">2026 HR Strategic Focus Areas:</h4>
+                    <ul>
+                        <li data-en="Reduce overtime costs from 20% to 10% of total salary expenditure" data-ar="تقليل تكاليف العمل الإضافي من 20٪ إلى 10٪ من إجمالي نفقات الرواتب">Reduce overtime costs from 20% to 10% of total salary expenditure</li>
+                        <li data-en="Complete implementation of comprehensive HRIS automation systems" data-ar="استكمال تنفيذ أنظمة أتمتة نظام معلومات الموارد البشرية الشاملة">Complete implementation of comprehensive HRIS automation systems</li>
+                        <li data-en="Implement performance management integrated with task management" data-ar="تنفيذ إدارة الأداء المتكاملة مع إدارة المهام">Implement performance management integrated with task management</li>
+                        <li data-en="Develop technical skills through dedicated training center programs" data-ar="تطوير المهارات التقنية من خلال برامج مركز التدريب المخصص">Develop technical skills through dedicated training center programs</li>
+                        <li data-en="Support Innovation Team with specialized external training" data-ar="دعم فريق الابتكار بتدريب خارجي متخصص">Support Innovation Team with specialized external training</li>
+                        <li data-en="Drive operational excellence through workforce optimization" data-ar="دفع التميز التشغيلي من خلال تحسين القوى العاملة">Drive operational excellence through workforce optimization</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-chart-line"></i> <span data-en="Strategic Initiatives & Implementation" data-ar="المبادرات والتنفيذ الإستراتيجي">Strategic Initiatives & Implementation</span></h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4><i class="fas fa-clock card-icon"></i> <span data-en="Overtime Reduction Program" data-ar="برنامج تقليل العمل الإضافي">Overtime Reduction Program</span></h4>
+                        <p data-en="Workforce optimization models, process improvements, automation implementation. Targets: Q1-17%, Q2-14%, Q3-12%, Q4-10% of total salary expenditure." data-ar="نماذج تحسين القوى العاملة، تحسينات العمليات، تنفيذ الأتمتة. الأهداف: الربع الأول 17٪، الربع الثاني 14٪، الربع الثالث 12٪، الربع الرابع 10٪ من إجمالي نفقات الرواتب.">Workforce optimization models, process improvements, automation implementation. Targets: Q1-17%, Q2-14%, Q3-12%, Q4-10% of total salary expenditure.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-robot card-icon"></i> <span data-en="HRIS Implementation" data-ar="تنفيذ نظام معلومات الموارد البشرية">HRIS Implementation</span></h4>
+                        <p data-en="Medical insurance system (Q1), task management system (Q2), automated reporting (Q3). Target: Full implementation by Q3 2026 with 100% system adoption." data-ar="نظام التأمين الصحي (الربع الأول)، نظام إدارة المهام (الربع الثاني)، التقارير الآلية (الربع الثالث). الهدف: التنفيذ الكامل بحلول الربع الثالث 2026 مع اعتماد النظام بنسبة 100٪.">Medical insurance system (Q1), task management system (Q2), automated reporting (Q3). Target: Full implementation by Q3 2026 with 100% system adoption.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-graduation-cap card-icon"></i> <span data-en="Training & Development" data-ar="التدريب والتطوير">Training & Development</span></h4>
+                        <p data-en="Technical training center: 80 technicians, 3 certifications, 5,000+ training hours. Innovation Team: Six Sigma, automation, leadership training. Target: 60% skill gap reduction." data-ar="مركز التدريب التقني: 80 فنيًا، 3 شهادات، 5000+ ساعة تدريبية. فريق الابتكار: سيكس سيجما، الأتمتة، تدريب القيادة. الهدف: تقليل فجوة المهارات بنسبة 60٪.">Technical training center: 80 technicians, 3 certifications, 5,000+ training hours. Innovation Team: Six Sigma, automation, leadership training. Target: 60% skill gap reduction.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4><i class="fas fa-lightbulb card-icon"></i> <span data-en="Innovation Team Support" data-ar="دعم فريق الابتكار">Innovation Team Support</span></h4>
+                        <p data-en="Data analytics division, engineering team, operational excellence projects. Targets: 8% OEE increase, 5% energy reduction, 15% downtime decrease, 20+ improvement projects." data-ar="قسم تحليل البيانات، فريق الهندسة، مشاريع التميز التشغيلي. الأهداف: زيادة 8٪ في الكفاءة التشغيلية الشاملة، تقليل الطاقة بنسبة 5٪، انخفاض وقت التوقف بنسبة 15٪، 20+ مشروع تحسين.">Data analytics division, engineering team, operational excellence projects. Targets: 8% OEE increase, 5% energy reduction, 15% downtime decrease, 20+ improvement projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Generator Section at the end -->
+        <div class="pdf-generator-container">
+            <h3><i class="fas fa-file-pdf"></i> <span data-en="Generate Complete Report" data-ar="إنشاء تقرير كامل">Generate Complete Report</span></h3>
+            <p data-en="Click the button below to generate a comprehensive PDF report of the entire Berber Cement Company Strategic Plan 2026 Portfolio. The PDF will include all sections, charts, and visual elements with professional formatting." data-ar="انقر على الزر أدناه لإنشاء تقرير PDF شامل لمحفظة الخطة الإستراتيجية لشركة بربر للإسمنت لعام 2026 بأكملها. سيتضمن ملف PDF جميع الأقسام والمخططات والعناصر المرئية بتنسيق احترافي.">Click the button below to generate a comprehensive PDF report of the entire Berber Cement Company Strategic Plan 2026 Portfolio. The PDF will include all sections, charts, and visual elements with professional formatting.</p>
+            <button class="print-btn" id="printPdf">
+                <i class="fas fa-file-pdf"></i> <span data-en="Generate & Download PDF Report" data-ar="إنشاء وتنزيل تقرير PDF">Generate & Download PDF Report</span>
+            </button>
+        </div>
+
+        <div class="footer page-break">
+            <p><strong data-en="Berber Cement Company Ltd - Strategic Plan 2026 Portfolio" data-ar="شركة بربر للإسمنت المحدودة - محفظة الخطة الإستراتيجية 2026">Berber Cement Company Ltd - Strategic Plan 2026 Portfolio</strong></p>
+            <p data-en="Document Version: 2026.1 | Generated on: " data-ar="إصدار المستند: 2026.1 | تم الإنشاء في: ">Document Version: 2026.1 | Generated on: <span id="currentDate"></span></p>
+            <p>© 2026 <span data-en="Berber Cement Company Ltd. All rights reserved." data-ar="شركة بربر للإسمنت المحدودة. جميع الحقوق محفوظة.">Berber Cement Company Ltd. All rights reserved.</span></p>
+            <p class="no-print"><em data-en="This comprehensive portfolio covers all departments and strategic initiatives for 2026." data-ar="تغطي هذه المحفظة الشاملة جميع الأقسام والمبادرات الإستراتيجية لعام 2026.">This comprehensive portfolio covers all departments and strategic initiatives for 2026.</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Language state
+        let currentLanguage = 'en';
+        
+        // Petroleum color palette
+        const petroleumColors = {
+            dark: '#0d1b2a',
+            blue: '#1b263b',
+            medium: '#415a77',
+            light: '#778da9',
+            accent: '#ff9e00',
+            green: '#00a896',
+            teal: '#02c39a'
+        };
+
+        // Set current date in footer
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        // Language switching function
+        function switchLanguage() {
+            const newLang = currentLanguage === 'en' ? 'ar' : 'en';
+            const dir = newLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update HTML direction
+            document.documentElement.setAttribute('dir', dir);
+            
+            // Update language toggle button text
+            document.getElementById('langText').textContent = newLang === 'en' ? 'عربي' : 'English';
+            
+            // Update all elements with data-en and data-ar attributes
+            const elements = document.querySelectorAll('[data-en], [data-ar]');
+            elements.forEach(element => {
+                if (element.hasAttribute(`data-${newLang}`)) {
+                    const newText = element.getAttribute(`data-${newLang}`);
+                    
+                    // Handle different element types
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.value = newText;
+                    } else if (element.tagName === 'IMG') {
+                        element.alt = newText;
+                    } else {
+                        element.textContent = newText;
+                    }
+                }
+            });
+            
+            // Update current language state
+            currentLanguage = newLang;
+            
+            // Update charts if they exist
+            if (window.myCharts) {
+                window.myCharts.forEach(chart => chart.destroy());
+                initializeCharts();
+            }
+            
+            // Log language change
+            console.log(`Language switched to: ${newLang} (${dir})`);
+        }
+
+        // Department KPIs Data - Updated with Production KPIs
+        const departmentKPIs = [
+            {
+                department: "Production",
+                icon: "fas fa-industry",
+                kpis: [
+                    { name: { en: "Kiln Production Capacity", ar: "سعة إنتاج الفرن" }, current: 82, target: 95, unit: "%" },
+                    { name: { en: "Production Rate Index (PRI)", ar: "مؤشر معدل الإنتاج (PRI)" }, current: 85, target: 95, unit: "%" },
+                    { name: { en: "Specific Power Consumption", ar: "استهلاك الطاقة النوعي" }, current: 110, target: 103, unit: "kWh/ton", reverse: true },
+                    { name: { en: "Specific Heat Consumption", ar: "استهلاك الحرارة النوعي" }, current: 750, target: 730, unit: "Kcal/Kg", reverse: true }
+                ]
+            },
+            {
+                department: "Maintenance",
+                icon: "fas fa-tools",
+                kpis: [
+                    { name: { en: "Equipment Availability", ar: "توفر المعدات" }, current: 85, target: 95, unit: "%" },
+                    { name: { en: "Unplanned Downtime", ar: "وقت التوقف غير المخطط" }, current: 12, target: 8, unit: "%", reverse: true },
+                    { name: { en: "Maintenance Cost Reduction", ar: "تقليل تكاليف الصيانة" }, current: 0, target: 15, unit: "%" },
+                    { name: { en: "PM Compliance", ar: "الامتثال للصيانة الوقائية" }, current: 75, target: 95, unit: "%" }
+                ]
+            },
+            {
+                department: "Mechanical",
+                icon: "fas fa-cogs",
+                kpis: [
+                    { name: { en: "Kiln Availability", ar: "توفر الفرن" }, current: 88, target: 95, unit: "%" },
+                    { name: { en: "MTBF Improvement", ar: "تحسين متوسط الوقت بين الأعطال" }, current: 0, target: 20, unit: "%" },
+                    { name: { en: "Spare Parts Cost", ar: "تكلفة قطع الغيار" }, current: 100, target: 85, unit: { en: "Index", ar: "مؤشر" }, reverse: true },
+                    { name: { en: "Critical Issues Resolved", ar: "المشكلات الحرجة التي تم حلها" }, current: 65, target: 100, unit: "%" }
+                ]
+            },
+            {
+                department: "Electrical",
+                icon: "fas fa-bolt",
+                kpis: [
+                    { name: { en: "Power Reliability", ar: "موثوقية الطاقة" }, current: 92, target: 98, unit: "%" },
+                    { name: { en: "Energy Efficiency", ar: "كفاءة الطاقة" }, current: 0, target: 5, unit: "%" },
+                    { name: { en: "Switchgear Replacement", ar: "استبدال لوحات التبديل" }, current: 40, target: 100, unit: "%" },
+                    { name: { en: "Training Hours", ar: "ساعات التدريب" }, current: 1200, target: 2500, unit: { en: "hrs", ar: "ساعة" } }
+                ]
+            },
+            {
+                department: "Instrumentation",
+                icon: "fas fa-sliders-h",
+                kpis: [
+                    { name: { en: "Calibration Accuracy", ar: "دقة المعايرة" }, current: 1.2, target: 0.5, unit: "%", reverse: true },
+                    { name: { en: "DCS Uptime", ar: "وقت تشغيل نظام التحكم الموزع" }, current: 94, target: 99, unit: "%" },
+                    { name: { en: "Spare Parts Availability", ar: "توفر قطع الغيار" }, current: 80, target: 100, unit: "%" },
+                    { name: { en: "Downtime Reduction", ar: "تقليل وقت التوقف" }, current: 0, target: 40, unit: "%" }
+                ]
+            },
+            {
+                department: "Heavy Equipment",
+                icon: "fas fa-truck-monster",
+                kpis: [
+                    { name: { en: "Fleet Availability", ar: "توفر الأسطول" }, current: 88, target: 95, unit: "%" },
+                    { name: { en: "Breakdown Reduction", ar: "تقليل التعطل" }, current: 0, target: 25, unit: "%" },
+                    { name: { en: "Inventory Optimization", ar: "تحسين المخزون" }, current: 65, target: 85, unit: "%" },
+                    { name: { en: "Digital Tracking", ar: "التتبع الرقمي" }, current: 0, target: 100, unit: "%" }
+                ]
+            },
+            {
+                department: "Procurement",
+                icon: "fas fa-shopping-cart",
+                kpis: [
+                    { name: { en: "Cost Reduction", ar: "تقليل التكلفة" }, current: 0, target: 10, unit: "%" },
+                    { name: { en: "Supplier Reliability", ar: "موثوقية المورد" }, current: 85, target: 95, unit: "%" },
+                    { name: { en: "Digital Procurement", ar: "المشتريات الرقمية" }, current: 30, target: 60, unit: "%" },
+                    { name: { en: "Critical Spares Availability", ar: "توفر قطع الغيار الحرجة" }, current: 90, target: 100, unit: "%" }
+                ]
+            },
+            {
+                department: "Industrial Services",
+                icon: "fas fa-industry",
+                kpis: [
+                    { name: { en: "Utilities Uptime", ar: "وقت تشغيل المرافق" }, current: 92, target: 98, unit: "%" },
+                    { name: { en: "Equipment Lifespan", ar: "عمر المعدات" }, current: 0, target: 20, unit: "%" },
+                    { name: { en: "Dust Emissions", ar: "انبعاثات الغبار" }, current: 20, target: 15, unit: "mg/m³", reverse: true },
+                    { name: { en: "Energy Reduction", ar: "تقليل الطاقة" }, current: 0, target: 5, unit: "%" }
+                ]
+            },
+            {
+                department: "HSE",
+                icon: "fas fa-shield-alt",
+                kpis: [
+                    { name: { en: "Zero Harm Compliance", ar: "الامتثال للضرر صفر" }, current: 95, target: 100, unit: "%" },
+                    { name: { en: "Training Coverage", ar: "تغطية التدريب" }, current: 80, target: 100, unit: "%" },
+                    { name: { en: "Fire System Rehabilitation", ar: "إعادة تأهيل نظام الحريق" }, current: 60, target: 100, unit: "%" },
+                    { name: { en: "Incident Reduction", ar: "تقليل الحوادث" }, current: 0, target: 50, unit: "%" }
+                ]
+            },
+            {
+                department: "HR",
+                icon: "fas fa-users",
+                kpis: [
+                    { name: { en: "Overtime Reduction", ar: "تقليل العمل الإضافي" }, current: 20, target: 10, unit: "%", reverse: true },
+                    { name: { en: "HRIS Implementation", ar: "تنفيذ نظام معلومات الموارد البشرية" }, current: 40, target: 100, unit: "%" },
+                    { name: { en: "Training Hours", ar: "ساعات التدريب" }, current: 3000, target: 6000, unit: { en: "hrs", ar: "ساعة" } },
+                    { name: { en: "Skill Gap Reduction", ar: "تقليل فجوة المهارات" }, current: 0, target: 60, unit: "%" }
+                ]
+            },
+            {
+                department: "Sales",
+                icon: "fas fa-chart-line",
+                kpis: [
+                    { name: { en: "Annual Sales Target", ar: "هدف المبيعات السنوي" }, current: 0, target: 600000, unit: { en: "tons", ar: "طن" } },
+                    { name: { en: "Monthly Target Achievement", ar: "تحقيق الهدف الشهري" }, current: 75, target: 95, unit: "%" },
+                    { name: { en: "Market Share Growth", ar: "نمو الحصة السوقية" }, current: 0, target: 15, unit: "%" },
+                    { name: { en: "Customer Satisfaction", ar: "رضا العملاء" }, current: 85, target: 95, unit: "%" }
+                ]
+            },
+            {
+                department: "Quality",
+                icon: "fas fa-award",
+                kpis: [
+                    { name: { en: "Product Rejection Rate", ar: "معدل رفض المنتج" }, current: 2.5, target: 1, unit: "%", reverse: true },
+                    { name: { en: "ASTM/EN Compliance", ar: "الامتثال لـ ASTM/EN" }, current: 90, target: 100, unit: "%" },
+                    { name: { en: "ISO 9001 Certification", ar: "شهادة ISO 9001" }, current: 0, target: 100, unit: "%" },
+                    { name: { en: "Raw Material Waste", ar: "هدر المواد الخام" }, current: 5, target: 4, unit: "%", reverse: true }
+                ]
+            }
+        ];
+
+        // Generate KPI Dashboard
+        function generateKPIDashboard() {
+            const kpiContainer = document.getElementById('kpiDashboard');
+            kpiContainer.innerHTML = '';
+            
+            departmentKPIs.forEach(dept => {
+                dept.kpis.forEach(kpi => {
+                    // Calculate progress percentage
+                    let progress;
+                    if (kpi.target === 0) {
+                        progress = 0;
+                    } else if (kpi.reverse) {
+                        progress = ((kpi.target - kpi.current) / kpi.target * 100).toFixed(0);
+                    } else {
+                        progress = ((kpi.current / kpi.target) * 100).toFixed(0);
+                    }
+                    
+                    const progressBarWidth = Math.min(Math.max(progress, 0), 100);
+                    const unit = typeof kpi.unit === 'object' ? kpi.unit[currentLanguage] || kpi.unit.en : kpi.unit;
+                    const deptName = typeof dept.department === 'object' ? dept.department[currentLanguage] || dept.department.en : dept.department;
+                    const kpiName = typeof kpi.name === 'object' ? kpi.name[currentLanguage] || kpi.name.en : kpi.name;
+                    
+                    const kpiCard = document.createElement('div');
+                    kpiCard.className = 'kpi-card';
+                    kpiCard.innerHTML = `
+                        <div class="kpi-header">
+                            <i class="${dept.icon} kpi-icon"></i>
+                            <div>
+                                <div class="kpi-title">${deptName}</div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);" data-en="${kpi.name.en || kpi.name}" data-ar="${kpi.name.ar || kpi.name}">${kpiName}</div>
+                            </div>
+                        </div>
+                        <div class="kpi-metrics">
+                            <div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);" data-en="Current" data-ar="الحالي">Current</div>
+                                <div class="kpi-value">${kpi.current.toLocaleString()}${unit}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);" data-en="Target" data-ar="الهدف">Target</div>
+                                <div class="kpi-target">${kpi.target.toLocaleString()}${unit}</div>
+                            </div>
+                        </div>
+                        <div class="kpi-progress">
+                            <div class="kpi-progress-bar" style="width: ${progressBarWidth}%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);">
+                            <span data-en="Progress" data-ar="التقدم">Progress: ${progress}%</span>
+                            <span data-en="Gap" data-ar="الفجوة">Gap: ${Math.abs(kpi.target - kpi.current).toLocaleString()}${unit}</span>
+                        </div>
+                    `;
+                    kpiContainer.appendChild(kpiCard);
+                });
+            });
+        }
+
+        // Initialize Charts
+        function initializeCharts() {
+            // Downtime Reduction Chart
+            const downtimeCtx = document.getElementById('downtimeChart').getContext('2d');
+            const downtimeChart = new Chart(downtimeCtx, {
+                type: 'bar',
+                data: {
+                    labels: currentLanguage === 'en' 
+                        ? ['Production', 'Maintenance', 'Mechanical', 'Electrical', 'Heavy Equipment', 'Industrial']
+                        : ['الإنتاج', 'الصيانة', 'الميكانيكي', 'الكهربائي', 'المعدات الثقيلة', 'الصناعي'],
+                    datasets: [{
+                        label: currentLanguage === 'en' ? 'Current Downtime (%)' : 'وقت التوقف الحالي (%)',
+                        data: [15, 12, 15, 8, 12, 8],
+                        backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                        borderColor: 'rgba(220, 53, 69, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: currentLanguage === 'en' ? '2026 Target (%)' : 'الهدف 2026 (%)',
+                        data: [5, 8, 5, 3, 8, 2],
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderColor: 'rgba(40, 167, 69, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: currentLanguage === 'en' ? 'Downtime (%)' : 'وقت التوقف (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: currentLanguage === 'en' 
+                                ? 'Downtime Reduction Targets by Department' 
+                                : 'أهداف تقليل وقت التوقف حسب القسم'
+                        }
+                    }
+                }
+            });
+
+            // Cost Reduction Chart
+            const costCtx = document.getElementById('costReductionChart').getContext('2d');
+            const costChart = new Chart(costCtx, {
+                type: 'line',
+                data: {
+                    labels: currentLanguage === 'en' 
+                        ? ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026']
+                        : ['الربع الأول 2025', 'الربع الثاني 2025', 'الربع الثالث 2025', 'الربع الرابع 2025', 'الربع الأول 2026', 'الربع الثاني 2026', 'الربع الثالث 2026', 'الربع الرابع 2026'],
+                    datasets: [{
+                        label: currentLanguage === 'en' ? 'Production Costs' : 'تكاليف الإنتاج',
+                        data: [100, 98, 96, 94, 92, 89, 87, 85],
+                        borderColor: petroleumColors.accent,
+                        backgroundColor: petroleumColors.accent + '20',
+                        tension: 0.3,
+                        fill: true
+                    }, {
+                        label: currentLanguage === 'en' ? 'Maintenance Costs' : 'تكاليف الصيانة',
+                        data: [100, 98, 96, 94, 92, 89, 87, 85],
+                        borderColor: petroleumColors.teal,
+                        backgroundColor: petroleumColors.teal + '20',
+                        tension: 0.3,
+                        fill: true
+                    }, {
+                        label: currentLanguage === 'en' ? 'Procurement Costs' : 'تكاليف المشتريات',
+                        data: [100, 97, 95, 93, 90, 88, 85, 82],
+                        borderColor: petroleumColors.green,
+                        backgroundColor: petroleumColors.green + '20',
+                        tension: 0.3,
+                        fill: true
+                    }, {
+                        label: currentLanguage === 'en' ? 'Overtime Costs' : 'تكاليف العمل الإضافي',
+                        data: [100, 90, 83, 77, 70, 65, 60, 55],
+                        borderColor: petroleumColors.light,
+                        backgroundColor: petroleumColors.light + '20',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: currentLanguage === 'en' 
+                                    ? 'Cost Index (Q1 2025 = 100)' 
+                                    : 'مؤشر التكلفة (الربع الأول 2025 = 100)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: currentLanguage === 'en' 
+                                ? 'Cost Reduction Progress 2025-2026' 
+                                : 'تقدم تقليل التكاليف 2025-2026'
+                        }
+                    }
+                }
+            });
+
+            // Safety Performance Chart
+            const safetyCtx = document.getElementById('safetyChart').getContext('2d');
+            const safetyChart = new Chart(safetyCtx, {
+                type: 'radar',
+                data: {
+                    labels: currentLanguage === 'en' 
+                        ? ['Zero Harm', 'Training Coverage', 'Fire Systems', 'Incident Rate', 'PPE Compliance', 'Safety Audits']
+                        : ['الضرر صفر', 'تغطية التدريب', 'أنظمة الحريق', 'معدل الحوادث', 'الامتثال لمعدات الحماية الشخصية', 'تدقيق السلامة'],
+                    datasets: [{
+                        label: currentLanguage === 'en' ? 'Current Performance' : 'الأداء الحالي',
+                        data: [95, 80, 60, 85, 92, 88],
+                        backgroundColor: petroleumColors.teal + '20',
+                        borderColor: petroleumColors.teal,
+                        borderWidth: 2,
+                        pointBackgroundColor: petroleumColors.teal
+                    }, {
+                        label: currentLanguage === 'en' ? '2026 Target' : 'الهدف 2026',
+                        data: [100, 100, 100, 95, 100, 100],
+                        backgroundColor: petroleumColors.accent + '20',
+                        borderColor: petroleumColors.accent,
+                        borderWidth: 2,
+                        pointBackgroundColor: petroleumColors.accent
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: currentLanguage === 'en' 
+                                ? 'Safety Performance Metrics' 
+                                : 'مقاييس أداء السلامة'
+                        }
+                    }
+                }
+            });
+
+            // Sales Distribution Chart
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            const salesChart = new Chart(salesCtx, {
+                type: 'bar',
+                data: {
+                    labels: currentLanguage === 'en' 
+                        ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                        : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [{
+                        label: currentLanguage === 'en' ? 'Group 1 (70%)' : 'المجموعة 1 (70%)',
+                        data: [31500, 31500, 35000, 31500, 35000, 31500, 42000, 31500, 35000, 35000, 38500, 42000],
+                        backgroundColor: petroleumColors.teal,
+                        borderColor: petroleumColors.teal,
+                        borderWidth: 1
+                    }, {
+                        label: currentLanguage === 'en' ? 'Group 2 (30%)' : 'المجموعة 2 (30%)',
+                        data: [13500, 13500, 15000, 13500, 15000, 13500, 18000, 13500, 15000, 15000, 16500, 18000],
+                        backgroundColor: petroleumColors.accent,
+                        borderColor: petroleumColors.accent,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: currentLanguage === 'en' ? 'Tons' : 'طن'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: currentLanguage === 'en' 
+                                ? 'Monthly Sales Distribution 2026' 
+                                : 'توزيع المبيعات الشهرية 2026'
+                        }
+                    }
+                }
+            });
+
+            // Store charts for later updates
+            window.myCharts = [downtimeChart, costChart, safetyChart, salesChart];
+        }
+
+        // FIXED PDF Generation Function
+        function generatePDFReport() {
+            const element = document.getElementById('mainContent');
+            
+            // Show loading message
+            const printBtn = document.getElementById('printPdf');
+            const originalBtnText = printBtn.innerHTML;
+            const loadingText = currentLanguage === 'en' 
+                ? '<i class="fas fa-spinner fa-spin"></i> Generating PDF...' 
+                : '<i class="fas fa-spinner fa-spin"></i> جاري إنشاء ملف PDF...';
+            
+            printBtn.innerHTML = loadingText;
+            printBtn.disabled = true;
+            
+            // Configure PDF options for A4 portrait
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: currentLanguage === 'en' 
+                    ? 'Berber_Cement_Strategic_Plan_2026_Portfolio.pdf' 
+                    : 'محفظة_الخطة_الإستراتيجية_لشركة_بربر_للإسمنت_2026.pdf',
+                image: { 
+                    type: 'jpeg', 
+                    quality: 0.98 
+                },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    letterRendering: true,
+                    width: element.scrollWidth,
+                    windowWidth: element.scrollWidth
+                },
+                jsPDF: { 
+                    unit: 'in', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                },
+                pagebreak: { 
+                    mode: ['avoid-all', 'css', 'legacy'],
+                    before: '.page-break'
+                }
+            };
+
+            // Generate PDF
+            html2pdf().set(opt).from(element).save()
+                .then(() => {
+                    // Show success message and restore button
+                    printBtn.innerHTML = originalBtnText;
+                    printBtn.disabled = false;
+                    const successMsg = currentLanguage === 'en' 
+                        ? 'PDF report has been generated and downloaded successfully!' 
+                        : 'تم إنشاء وتنزيل تقرير PDF بنجاح!';
+                    alert(successMsg);
+                })
+                .catch((error) => {
+                    // Show error message and restore button
+                    printBtn.innerHTML = originalBtnText;
+                    printBtn.disabled = false;
+                    const errorMsg = currentLanguage === 'en' 
+                        ? 'Error generating PDF. Please try again or contact support.' 
+                        : 'خطأ في إنشاء ملف PDF. يرجى المحاولة مرة أخرى أو الاتصال بالدعم.';
+                    alert(errorMsg);
+                    console.error('PDF Generation Error:', error);
+                });
+        }
+
+        // Function to handle background image upload
+        function handleBackgroundUpload(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const imageUrl = e.target.result;
+                        // Update page background
+                        document.getElementById('pageBackground').style.backgroundImage = `url('${imageUrl}')`;
+                        
+                        // Show success message
+                        const successMsg = currentLanguage === 'en' 
+                            ? 'Background image has been updated successfully!' 
+                            : 'تم تحديث صورة الخلفية بنجاح!';
+                        alert(successMsg);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    const errorMsg = currentLanguage === 'en' 
+                        ? 'Please select a valid image file (JPEG, PNG, etc.)' 
+                        : 'يرجى تحديد ملف صورة صالح (JPEG، PNG، إلخ)';
+                    alert(errorMsg);
+                }
+            }
+            
+            // Reset the input so the same file can be uploaded again
+            event.target.value = '';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', async function() {
+            console.log('Berber Cement Strategic Plan Portfolio loaded successfully.');
+            
+            // Set up event listeners for buttons
+            document.getElementById('smallReportBtn').addEventListener('click', generatePDFReport);
+            document.getElementById('printPdf').addEventListener('click', generatePDFReport);
+            
+            // Set up language toggle button
+            document.getElementById('langToggleBtn').addEventListener('click', switchLanguage);
+            
+            // Set up upload trigger button
+            document.getElementById('uploadTriggerBtn').addEventListener('click', function() {
+                document.getElementById('bgUploadInput').click();
+            });
+            
+            // Set up file upload listener
+            document.getElementById('bgUploadInput').addEventListener('change', handleBackgroundUpload);
+            
+            // Initialize other components
+            generateKPIDashboard();
+            initializeCharts();
+            
+            console.log('Company logo loaded from: file:///C:/Users/amar.sirajeldin/Desktop/BCC%20Strategic%20plan%202026/localPictures/logo.jpg');
+            console.log('Title background image loaded from: file:///C:/Users/amar.sirajeldin/Desktop/BCC%20Strategic%20plan%202026/localPictures/BCC.jpg');
+            console.log('Page background image loaded from: file:///C:/Users/amar.sirajeldin/Desktop/BCC%20Strategic%20plan%202026/localPictures/Background.jpg');
+        });
+    </script>
+</body>
+</html>
